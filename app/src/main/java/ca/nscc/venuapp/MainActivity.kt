@@ -89,8 +89,3 @@ fun GreetingPreview() {
         Greeting("Android")
     }
 }
-
-// Ben Hovinga made a comment.
-// Stephen McGinn made a comment.
-// Ben Lackie created a comment :)
-// JC created a comment.
