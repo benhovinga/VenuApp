@@ -17,7 +17,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewScreenSizes
 import ca.nscc.venuapp.ui.theme.VenuAppTheme
@@ -37,7 +36,7 @@ class MainActivity : ComponentActivity() {
 @PreviewScreenSizes
 @Composable
 fun VenuAppApp() {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.HOME) }
+    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
     NavigationSuiteScaffold(
         navigationSuiteItems = {
@@ -57,10 +56,25 @@ fun VenuAppApp() {
         }
     ) {
         Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            Greeting(
-                name = "Android",
-                modifier = Modifier.padding(innerPadding)
-            )
+            when (currentDestination) {
+                AppDestinations.MAP -> {
+                    Map(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+
+                AppDestinations.SEARCH -> {
+                    Search(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+
+                AppDestinations.FAVORITES -> {
+                    Favorites(
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+            }
         }
     }
 }
@@ -69,23 +83,55 @@ enum class AppDestinations(
     val label: String,
     val icon: Int,
 ) {
-    HOME("Home", R.drawable.ic_home),
-    FAVORITES("Favorites", R.drawable.ic_favorite),
-    PROFILE("Profile", R.drawable.ic_account_box),
+    MAP("Map", R.drawable.ic_map),
+    SEARCH("Search", R.drawable.ic_search),
+    FAVORITES("Favorites", R.drawable.ic_heart),
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
+fun Map(modifier: Modifier = Modifier) {
     Text(
-        text = "Hello $name!",
+        text = "Hello World",
+        modifier = modifier
+    )
+}
+
+@Composable
+fun Search(modifier: Modifier = Modifier) {
+    Text(
+        text = "Search Page",
+        modifier = modifier
+    )
+}
+
+@Composable
+fun Favorites(modifier: Modifier = Modifier) {
+    Text(
+        text = "Favorites Page",
         modifier = modifier
     )
 }
 
 @Preview(showBackground = true)
 @Composable
-fun GreetingPreview() {
+fun MapPreview() {
     VenuAppTheme {
-        Greeting("Android")
+        Map()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun SearchPreview() {
+    VenuAppTheme {
+        Search()
+    }
+}
+
+@Preview(showBackground = true)
+@Composable
+fun FavouritesPreview() {
+    VenuAppTheme {
+        Favorites()
     }
 }
