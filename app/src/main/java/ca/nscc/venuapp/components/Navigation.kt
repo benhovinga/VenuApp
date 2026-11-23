@@ -17,7 +17,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.viewmodel.compose.viewModel
+import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
 import ca.nscc.venuapp.ui.screens.FavoritesScreen
 import ca.nscc.venuapp.ui.screens.MapScreen
@@ -35,8 +36,9 @@ enum class AppDestinations(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation() {
-    val navController = rememberNavController()
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
+
+    val viewModel: MainViewModel = viewModel()
 
     Scaffold(
         topBar = {
