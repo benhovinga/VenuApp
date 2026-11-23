@@ -2,10 +2,14 @@ package ca.nscc.venuapp.components
 
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
+import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.adaptive.navigationsuite.NavigationSuiteScaffold
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -13,6 +17,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.navigation.compose.rememberNavController
 import ca.nscc.venuapp.R
 import ca.nscc.venuapp.ui.screens.FavoritesScreen
 import ca.nscc.venuapp.ui.screens.MapScreen
@@ -27,46 +32,58 @@ enum class AppDestinations(
     FAVORITES("Favorites", R.drawable.ic_heart),
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Navigation() {
+    val navController = rememberNavController()
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
-    NavigationSuiteScaffold(
-        navigationSuiteItems = {
-            AppDestinations.entries.forEach {
-                item(
-                    icon = {
-                        Icon(
-                            painterResource(it.icon),
-                            contentDescription = it.label
-                        )
-                    },
-                    label = { Text(it.label) },
-                    selected = it == currentDestination,
-                    onClick = { currentDestination = it }
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = {
+                    Text("Venu")
+                }
+            )
+        },
+        bottomBar = {
+            NavigationBar(windowInsets = NavigationBarDefaults.windowInsets)
+            {
+                AppDestinations.entries.forEach {
+                    NavigationBarItem(
+                        icon = {
+                            Icon(
+                                painterResource(it.icon),
+                                contentDescription = it.label
+                            )
+                        },
+                        label = { Text(it.label) },
+                        selected = it == currentDestination,
+                        onClick = { currentDestination = it }
+                    )
+                }
+            }
+        },
+        modifier = Modifier.fillMaxSize()
+    )
+    { innerPadding ->
+        when (currentDestination) {
+            AppDestinations.MAP -> {
+                MapScreen(
+                    modifier = Modifier.padding(innerPadding)
                 )
             }
-        }
-    ) {
-        Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-            when (currentDestination) {
-                AppDestinations.MAP -> {
-                    MapScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
 
-                AppDestinations.SEARCH -> {
-                    SearchScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            AppDestinations.SEARCH -> {
+                SearchScreen(
+                    modifier = Modifier.padding(innerPadding)
+                )
+            }
 
-                AppDestinations.FAVORITES -> {
-                    FavoritesScreen(
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+            AppDestinations.FAVORITES -> {
+                FavoritesScreen(
+                    modifier = Modifier.padding(innerPadding)
+                )
             }
         }
     }
