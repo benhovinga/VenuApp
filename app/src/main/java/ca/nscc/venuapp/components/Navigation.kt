@@ -23,6 +23,8 @@ import ca.nscc.venuapp.R
 import ca.nscc.venuapp.ui.screens.FavoritesScreen
 import ca.nscc.venuapp.ui.screens.MapScreen
 import ca.nscc.venuapp.ui.screens.SearchScreen
+import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
+import com.mapbox.geojson.Point
 
 enum class AppDestinations(
     val label: String,
@@ -37,6 +39,16 @@ enum class AppDestinations(
 @Composable
 fun Navigation(locationGranted: Boolean) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
+
+    val mapViewportState = rememberMapViewportState {
+        setCameraOptions {
+            zoom(2.0)
+            center(Point.fromLngLat(63.5, 44.6))
+            pitch(0.0)
+            bearing(0.0)
+        }
+    }
+    var hasZoomedToUser by rememberSaveable { mutableStateOf(false) }
 
     val viewModel: MainViewModel = viewModel()
 
@@ -73,6 +85,7 @@ fun Navigation(locationGranted: Boolean) {
             AppDestinations.MAP -> {
                 MapScreen(
                     locationGranted = locationGranted,
+                    viewModel = viewModel,
                     modifier = Modifier.padding(innerPadding)
                 )
             }

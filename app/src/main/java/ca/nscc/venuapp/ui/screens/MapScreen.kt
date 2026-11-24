@@ -4,25 +4,37 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.ui.unit.dp
+import ca.nscc.venuapp.MainViewModel
 import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.MapEffect
 import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
+import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 
 @Composable
 fun MapScreen(
     locationGranted: Boolean,
+    viewModel: MainViewModel,
     modifier: Modifier = Modifier
 ) {
     val mapViewportState = rememberMapViewportState {
         setCameraOptions {
-            zoom(2.0)
-            center(Point.fromLngLat(-98.0, 39.5))
+            center(viewModel.savedCenter ?: Point.fromLngLat(-98.0, 39.5))
+            zoom(viewModel.savedZoom ?: 2.0)
             pitch(0.0)
             bearing(0.0)
+        }
+    }
+    DisposableEffect(Unit) {
+        onDispose {
+            mapViewportState.cameraState?.let { camera ->
+                viewModel.savedCenter = camera.center
+                viewModel.savedZoom = camera.zoom
+            }
         }
     }
 
@@ -39,9 +51,15 @@ fun MapScreen(
                 locationPuck = createDefault2DPuck(withBearing = true)
                 puckBearingEnabled = true
             }
-            if (locationGranted) {
-                mapViewportState.transitionToFollowPuckState()
+            if (locationGranted && !viewModel.hasZoomedToUser) {
+                mapViewportState.transitionToFollowPuckState(
+                    followPuckViewportStateOptions = FollowPuckViewportStateOptions.Builder()
+                        .zoom(15.0)
+                        .pitch(0.0)
+                        .build()
+                )
             }
+            viewModel.hasZoomedToUser = true
         }
     }
 }
