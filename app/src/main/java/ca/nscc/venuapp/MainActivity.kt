@@ -8,6 +8,7 @@ import ca.nscc.venuapp.components.Navigation
 import ca.nscc.venuapp.ui.theme.VenuAppTheme
 
 class MainActivity : ComponentActivity() {
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
