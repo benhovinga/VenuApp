@@ -35,7 +35,7 @@ enum class AppDestinations(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Navigation() {
+fun Navigation(locationGranted: Boolean) {
     var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
     val viewModel: MainViewModel = viewModel()
@@ -72,6 +72,7 @@ fun Navigation() {
         when (currentDestination) {
             AppDestinations.MAP -> {
                 MapScreen(
+                    locationGranted = locationGranted,
                     modifier = Modifier.padding(innerPadding)
                 )
             }
