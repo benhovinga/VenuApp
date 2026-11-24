@@ -18,13 +18,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -35,13 +33,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -52,13 +48,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -69,13 +63,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -86,13 +78,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -103,13 +93,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -120,13 +108,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -137,13 +123,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -154,13 +138,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -171,13 +153,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -188,13 +168,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -205,13 +183,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -222,13 +198,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -239,13 +213,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -256,13 +228,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -273,13 +243,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -290,13 +258,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -307,13 +273,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
@@ -324,13 +288,11 @@
     {
       "name": "",
       "description": "",
-      "location": [
-        {
-          "address": "",
-          "lat": 0,
-          "long": 0
-        }
-      ],
+      "location": {
+        "address": "",
+        "lat": 0,
+        "long": 0
+      },
       "hours": "12-2",
       "size": "medium",
       "phoneNumber": "",
