@@ -1,5 +1,9 @@
 package ca.nscc.venuapp.components
 
+import android.Manifest
+import android.util.Log
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -11,6 +15,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -23,8 +28,6 @@ import ca.nscc.venuapp.R
 import ca.nscc.venuapp.ui.screens.FavoritesScreen
 import ca.nscc.venuapp.ui.screens.MapScreen
 import ca.nscc.venuapp.ui.screens.SearchScreen
-import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
-import com.mapbox.geojson.Point
 
 enum class AppDestinations(
     val label: String,
@@ -37,20 +40,36 @@ enum class AppDestinations(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun Navigation(locationGranted: Boolean) {
-    var currentDestination by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
+fun Navigation() {
+    // Navigation
+    var currentScreen by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
-    val mapViewportState = rememberMapViewportState {
-        setCameraOptions {
-            zoom(2.0)
-            center(Point.fromLngLat(63.5, 44.6))
-            pitch(0.0)
-            bearing(0.0)
+    // Initialize view model here and pass into screens
+    val viewModel: MainViewModel = viewModel()
+
+    // Begin: Ask permission to get device location.
+    // Note: If permission is previously granted, the dialog won't appear and refreshLocation() will get called.
+    val launcher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestMultiplePermissions()
+    ) { results ->
+        Log.i("Navigation", results.values.toString())
+        if (results.values.any { it }) {
+            viewModel.hasLocationPermission = true;
+            viewModel.refreshLocation() // call a function to get the current location for device
+        } else {
+            viewModel.hasLocationPermission = false;
         }
     }
-    var hasZoomedToUser by rememberSaveable { mutableStateOf(false) }
 
-    val viewModel: MainViewModel = viewModel()
+    LaunchedEffect(Unit) {
+        launcher.launch(
+            arrayOf(
+                Manifest.permission.ACCESS_COARSE_LOCATION,
+                Manifest.permission.ACCESS_FINE_LOCATION
+            )
+        )
+    }
+    // End: Ask permission to get device location.
 
     Scaffold(
         topBar = {
@@ -72,8 +91,8 @@ fun Navigation(locationGranted: Boolean) {
                             )
                         },
                         label = { Text(it.label) },
-                        selected = it == currentDestination,
-                        onClick = { currentDestination = it }
+                        selected = it == currentScreen,
+                        onClick = { currentScreen = it }
                     )
                 }
             }
@@ -81,10 +100,9 @@ fun Navigation(locationGranted: Boolean) {
         modifier = Modifier.fillMaxSize()
     )
     { innerPadding ->
-        when (currentDestination) {
+        when (currentScreen) {
             AppDestinations.MAP -> {
                 MapScreen(
-                    locationGranted = locationGranted,
                     viewModel = viewModel,
                     modifier = Modifier.padding(innerPadding)
                 )
@@ -92,12 +110,14 @@ fun Navigation(locationGranted: Boolean) {
 
             AppDestinations.SEARCH -> {
                 SearchScreen(
+                    viewModel = viewModel,
                     modifier = Modifier.padding(innerPadding)
                 )
             }
 
             AppDestinations.FAVORITES -> {
                 FavoritesScreen(
+                    viewModel = viewModel,
                     modifier = Modifier.padding(innerPadding)
                 )
             }
