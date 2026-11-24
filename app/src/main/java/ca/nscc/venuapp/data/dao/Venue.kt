@@ -1,13 +1,10 @@
 package ca.nscc.venuapp.data.dao
 
-import android.content.Context
-import org.json.JSONObject
 
-
-data class Venu(
+data class Venue(
     val name: String,
     val description: String,
-    val location: List<Location>,
+    val location: Location,
     val hours: String,
     val size: String,
     val phoneNumber: String,
