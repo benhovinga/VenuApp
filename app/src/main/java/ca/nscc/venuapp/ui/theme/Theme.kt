@@ -36,7 +36,7 @@ private val LightColorScheme = lightColorScheme(
     background = StageWhite,
     surface = Color.White,
 
-    onPrimary = Color.White,
+    onPrimary = Color.Black,
     onSecondary = Color.White,
     onTertiary = Midnight,
 
