@@ -53,4 +53,14 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+
+    // Location services
+    implementation("com.google.android.gms:play-services-location:21.4.0")
+
+    //MapBox
+    implementation("com.mapbox.extension:maps-compose-ndk27:11.35.2")
+    implementation("com.mapbox.maps:android-ndk27:11.35.2")
+
+    // Navigation
+    implementation("androidx.navigation:navigation-compose:2.10.2")
 }
