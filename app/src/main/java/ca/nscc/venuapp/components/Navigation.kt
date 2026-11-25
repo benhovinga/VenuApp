@@ -1,16 +1,20 @@
 package ca.nscc.venuapp.components
 
 import android.Manifest
+import android.content.res.Resources
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemColors
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -22,6 +26,11 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
@@ -75,24 +84,45 @@ fun Navigation() {
         topBar = {
             TopAppBar(
                 title = {
-                    Text("Venu")
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        fontSize = 6.em,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(vertical = 20.dp)
+                    )
                 }
             )
         },
         bottomBar = {
-            NavigationBar(windowInsets = NavigationBarDefaults.windowInsets)
+            NavigationBar(
+                windowInsets = NavigationBarDefaults.windowInsets,
+                containerColor = MaterialTheme.colorScheme.surface
+            )
             {
                 AppDestinations.entries.forEach {
                     NavigationBarItem(
                         icon = {
                             Icon(
                                 painterResource(it.icon),
-                                contentDescription = it.label
+                                contentDescription = it.label,
+                                modifier = Modifier.size(35.dp)
                             )
                         },
                         label = { Text(it.label) },
                         selected = it == currentScreen,
-                        onClick = { currentScreen = it }
+                        onClick = { currentScreen = it },
+                        colors = NavigationBarItemColors(
+                            selectedIconColor = MaterialTheme.colorScheme.onPrimary,
+                            selectedTextColor = MaterialTheme.colorScheme.secondary,
+                            selectedIndicatorColor = MaterialTheme.colorScheme.primary,
+                            unselectedIconColor = MaterialTheme.colorScheme.primary,
+                            unselectedTextColor = MaterialTheme.colorScheme.onPrimary,
+                            disabledIconColor = MaterialTheme.colorScheme.primary,
+                            disabledTextColor = MaterialTheme.colorScheme.primary
+                        )
                     )
                 }
             }
