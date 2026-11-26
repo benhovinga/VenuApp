@@ -116,12 +116,12 @@ fun Navigation() {
                         onClick = { currentScreen = it },
                         colors = NavigationBarItemColors(
                             selectedIconColor = MaterialTheme.colorScheme.onPrimary,
-                            selectedTextColor = MaterialTheme.colorScheme.secondary,
+                            selectedTextColor = MaterialTheme.colorScheme.primary,
                             selectedIndicatorColor = MaterialTheme.colorScheme.primary,
                             unselectedIconColor = MaterialTheme.colorScheme.primary,
-                            unselectedTextColor = MaterialTheme.colorScheme.onPrimary,
-                            disabledIconColor = MaterialTheme.colorScheme.primary,
-                            disabledTextColor = MaterialTheme.colorScheme.primary
+                            unselectedTextColor = MaterialTheme.colorScheme.onSurface,
+                            disabledIconColor = MaterialTheme.colorScheme.onSurface,
+                            disabledTextColor = MaterialTheme.colorScheme.onSurface
                         )
                     )
                 }
