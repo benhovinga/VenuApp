@@ -2,10 +2,11 @@ package ca.nscc.venuapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val Midnight = Color(0xFF0D1424)
+val Harbour = Color(0xFF1B2A4A)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val Sky = Color(0xFF8FB4F5)
+val StageWhite = Color(0xFFF3F5F9)
+
+val Amp = Color(0xFFFF3D7F)
+val Spotlight = Color(0xFFFFB347)
