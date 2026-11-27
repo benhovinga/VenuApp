@@ -1,5 +1,6 @@
 package ca.nscc.venuapp.ui.screens
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,10 +12,12 @@ import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.MapboxMap
 import com.mapbox.maps.extension.compose.animation.viewport.rememberMapViewportState
 import com.mapbox.maps.extension.compose.MapEffect
+import com.mapbox.maps.extension.compose.style.MapStyle
 import com.mapbox.maps.plugin.PuckBearing
 import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
+import com.mapbox.maps.Style
 
 @Composable
 fun MapScreen(
@@ -33,6 +36,7 @@ fun MapScreen(
     }
 
     val mapViewportState = viewModel.mapViewportState
+    val isDark = isSystemInDarkTheme()
 
     DisposableEffect(Unit) {
         onDispose {
@@ -47,6 +51,10 @@ fun MapScreen(
         MapboxMap(
             modifier = Modifier.fillMaxSize(),
             mapViewportState = mapViewportState,
+
+            style = {
+                MapStyle(style = if (isDark) Style.DARK else Style.MAPBOX_STREETS)
+            },
             scaleBar = { ScaleBar(Modifier.padding(top = 60.dp)) },
             logo = { Logo(Modifier.padding(bottom = 40.dp)) },
             attribution = { Attribution(Modifier.padding(bottom = 40.dp)) },
