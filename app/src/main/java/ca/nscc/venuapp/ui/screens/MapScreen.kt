@@ -54,9 +54,7 @@ fun MapScreen(
             style = {
                 MapStyle(style = if (isDark) Style.DARK else Style.MAPBOX_STREETS)
             },
-            scaleBar = { ScaleBar(Modifier.padding(top = 60.dp)) },
-            logo = { Logo(Modifier.padding(bottom = 40.dp)) },
-            attribution = { Attribution(Modifier.padding(bottom = 40.dp)) },
+            scaleBar = { },  // Disables scaleBar
         ) {
             // Show the location puck if we have permissions.
             if (viewModel.hasLocationPermission) {
