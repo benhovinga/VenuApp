@@ -16,7 +16,7 @@ import com.mapbox.maps.extension.compose.animation.viewport.MapViewportState
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(app)
 
-    var hasLocationPermission by mutableStateOf<Boolean>(false)
+    var hasLocationPermission by mutableStateOf(false)
     var location by mutableStateOf<Location?>(null)
         private set
 
@@ -35,6 +35,4 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 Log.i("MainViewModel", "Phone is location at $latlng.")
             }
     }
-
-    init {}
 }
