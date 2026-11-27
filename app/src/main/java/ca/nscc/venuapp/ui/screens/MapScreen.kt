@@ -3,9 +3,7 @@ package ca.nscc.venuapp.ui.screens
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.unit.dp
 import ca.nscc.venuapp.MainViewModel
 import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.MapboxMap
