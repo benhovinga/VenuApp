@@ -19,6 +19,7 @@ import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import com.mapbox.maps.Style
 
+@Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @Composable
 fun MapScreen(
     viewModel: MainViewModel,
