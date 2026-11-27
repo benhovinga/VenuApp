@@ -1,7 +1,6 @@
 package ca.nscc.venuapp.components
 
 import android.Manifest
-import android.content.res.Resources
 import android.util.Log
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -63,10 +62,10 @@ fun Navigation() {
     ) { results ->
         Log.i("Navigation", results.values.toString())
         if (results.values.any { it }) {
-            viewModel.hasLocationPermission = true;
+            viewModel.hasLocationPermission = true
             viewModel.refreshLocation() // call a function to get the current location for device
         } else {
-            viewModel.hasLocationPermission = false;
+            viewModel.hasLocationPermission = false
         }
     }
 

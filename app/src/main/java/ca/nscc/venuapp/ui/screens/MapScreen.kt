@@ -3,10 +3,7 @@ package ca.nscc.venuapp.ui.screens
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.DisposableEffect
-import androidx.compose.ui.unit.dp
 import ca.nscc.venuapp.MainViewModel
 import com.mapbox.geojson.Point
 import com.mapbox.maps.extension.compose.MapboxMap
@@ -19,6 +16,7 @@ import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import com.mapbox.maps.Style
 
+@Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @Composable
 fun MapScreen(
     viewModel: MainViewModel,
@@ -49,15 +47,12 @@ fun MapScreen(
 
     if (mapViewportState != null) {
         MapboxMap(
-            modifier = Modifier.fillMaxSize(),
+            modifier = modifier,
             mapViewportState = mapViewportState,
-
             style = {
                 MapStyle(style = if (isDark) Style.DARK else Style.MAPBOX_STREETS)
             },
-            scaleBar = { ScaleBar(Modifier.padding(top = 60.dp)) },
-            logo = { Logo(Modifier.padding(bottom = 40.dp)) },
-            attribution = { Attribution(Modifier.padding(bottom = 40.dp)) },
+            scaleBar = { },  // Disables scaleBar
         ) {
             // Show the location puck if we have permissions.
             if (viewModel.hasLocationPermission) {
