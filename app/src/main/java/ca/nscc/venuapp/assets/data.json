@@ -5,8 +5,8 @@
       "description": "Cozy, upbeat blues and roots venue paired with ribs and pub fare.",
       "location": {
         "address": "1579 Grafton St, Halifax, NS B3J 2C3",
-        "lat": 44.6,
-        "long": 63.5
+        "lat": 44.6454585,
+        "long": -63.5744406
       },
       "hours": {
         "monday": "4pm-12am",
@@ -27,8 +27,8 @@
       "description": "Intimate, award-winning listening room hosting singer-songwriters, roots, and eclectic acts; women-owned with full food and cocktails.",
       "location": {
         "address": "1685 Argyle St, Halifax, NS B3J 2B5",
-        "lat": 44.65,
-        "long": -63.57
+        "lat": 44.647002,
+        "long": -63.574672
       },
       "hours": {
         "monday": "Closed",
@@ -50,8 +50,8 @@
       "description": "The Light House Arts Centre is a large multi-level, multi-discipline cultural hub in the heart of downtown Halifax, Nova Scotia.",
       "location": {
         "address": "1800 Argyle St 2nd Floor, Halifax, NS B3J 3N8",
-        "lat": 44.65,
-        "long": -63.58
+        "lat": 44.6481875,
+        "long": -63.5756516
       },
       "hours": {
         "monday": "",
@@ -63,7 +63,7 @@
         "sunday": ""
       },
       "size": "medium",
-      "phoneNumber": "+19025361918",
+      "phoneNumber": "9025361918",
       "website": "https://www.lighthouseartscentre.ca/",
       "image": "",
       "musicType": "Variety"
@@ -73,8 +73,8 @@
       "description": "Classic multi-level waterfront pub with East Coast and maritime live music.",
       "location": {
         "address": "1887 Upper Water St, Halifax, NS B3J 1S9",
-        "lat": 44.65,
-        "long": -63.57
+        "lat": 44.650568,
+        "long": -63.573121
       },
       "hours": {
         "monday": "Closed",

@@ -8,10 +8,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import ca.nscc.venuapp.data.AppDatabase
+import ca.nscc.venuapp.data.seedVenuesIfEmpty
 import com.mapbox.geojson.Point
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.mapbox.maps.extension.compose.animation.viewport.MapViewportState
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
+import kotlin.collections.emptyList
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
     private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(app)
@@ -25,6 +33,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     var savedCenter: Point? = null
     var savedZoom: Double? = null
 
+    private val venueDao = AppDatabase.get(app).venueDao()
+
+    val venues = venueDao.observeAll()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
     @SuppressLint("MissingPermission") // silence warning
     fun refreshLocation() {
         fusedLocationClient
@@ -36,5 +49,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
     }
 
-    init {}
+    init {
+        viewModelScope.launch {
+            try {
+                seedVenuesIfEmpty(app, venueDao)
+                Log.i("Venues", "Rows in DB: ${venueDao.count()}")
+            } catch (e: Exception) {
+                Log.e("Venues", "Seeding failed", e)
+            }
+        }
+    }
 }
