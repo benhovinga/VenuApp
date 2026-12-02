@@ -2,6 +2,7 @@ package ca.nscc.venuapp.components
 
 import android.Manifest
 import android.util.Log
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarDefaults
@@ -33,6 +35,7 @@ import androidx.compose.ui.unit.em
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
+import ca.nscc.venuapp.ui.screens.DetailScreen
 import ca.nscc.venuapp.ui.screens.FavoritesScreen
 import ca.nscc.venuapp.ui.screens.MapScreen
 import ca.nscc.venuapp.ui.screens.SearchScreen
@@ -51,6 +54,12 @@ enum class AppDestinations(
 fun Navigation() {
     // Navigation
     var currentScreen by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
+
+    // ID of selected venue, if no venue is selected it is null.
+    var selectedVenueId by rememberSaveable { mutableStateOf<String?>(null) }
+
+    // sets the selected venue to whatever id is passed to it.
+    val openVenueDetails: (String) -> Unit = { id -> selectedVenueId = id }
 
     // Initialize view model here and pass into screens
     val viewModel: MainViewModel = viewModel()
@@ -92,6 +101,18 @@ fun Navigation() {
                         color = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.padding(vertical = 20.dp)
                     )
+                },
+                // back button on details page
+                navigationIcon = {
+                    if (selectedVenueId != null) {
+                        IconButton(onClick = { selectedVenueId = null }) {
+                            Icon(
+                                painterResource(R.drawable.ic_back),
+                                contentDescription = "Back",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                    }
                 }
             )
         },
@@ -112,7 +133,10 @@ fun Navigation() {
                         },
                         label = { Text(it.label) },
                         selected = it == currentScreen,
-                        onClick = { currentScreen = it },
+                        onClick = {
+                            currentScreen = it
+                            selectedVenueId = null // tapping any nav bar button closes the detail screen
+                        },
                         colors = NavigationBarItemColors(
                             selectedIconColor = MaterialTheme.colorScheme.onPrimary,
                             selectedTextColor = MaterialTheme.colorScheme.primary,
@@ -129,26 +153,43 @@ fun Navigation() {
         modifier = Modifier.fillMaxSize()
     )
     { innerPadding ->
-        when (currentScreen) {
-            AppDestinations.MAP -> {
-                MapScreen(
-                    viewModel = viewModel,
-                    modifier = Modifier.padding(innerPadding)
-                )
-            }
+        // enables back gesture on details page (swipe from side of screen)
+        BackHandler(enabled = (selectedVenueId != null)) {
+            selectedVenueId = null
+        }
 
-            AppDestinations.SEARCH -> {
-                SearchScreen(
-                    viewModel = viewModel,
-                    modifier = Modifier.padding(innerPadding)
-                )
-            }
+        // show the detail screen when a venue is selected
+        // TODO: I'm going to see if there's a way to add a smoother transitions. it looks a bit harsh as is.
+        val venueId = selectedVenueId
+        if (venueId != null) {
+            DetailScreen(
+                viewModel = viewModel,
+                venueId = venueId,
+                modifier = Modifier.padding(innerPadding)
+            )
+        } else {
+            when (currentScreen) {
+                AppDestinations.MAP -> {
+                    MapScreen(
+                        viewModel = viewModel,
+                        onVenueClick = openVenueDetails, // we can also use this on the favourites screen when someone clicks a venue
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
 
-            AppDestinations.FAVORITES -> {
-                FavoritesScreen(
-                    viewModel = viewModel,
-                    modifier = Modifier.padding(innerPadding)
-                )
+                AppDestinations.SEARCH -> {
+                    SearchScreen(
+                        viewModel = viewModel,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
+
+                AppDestinations.FAVORITES -> {
+                    FavoritesScreen(
+                        viewModel = viewModel,
+                        modifier = Modifier.padding(innerPadding)
+                    )
+                }
             }
         }
     }
