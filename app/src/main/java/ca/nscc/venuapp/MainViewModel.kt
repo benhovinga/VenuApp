@@ -33,6 +33,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     var savedCenter: Point? = null
     var savedZoom: Double? = null
 
+    //The below vals are the exposed table from venues.json
+    //venues.json lives at app/src/main/assets and is packaged as an APK
+    //It lives inside the app on the users device. See favourites screen for example of display all names
     private val venueDao = AppDatabase.get(app).venueDao()
 
     val venues = venueDao.observeAll()
