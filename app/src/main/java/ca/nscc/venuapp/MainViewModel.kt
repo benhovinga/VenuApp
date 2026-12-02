@@ -38,6 +38,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     //It lives inside the app on the users device. See favourites screen for example of display all names
     private val venueDao = AppDatabase.get(app).venueDao()
 
+    //This line ".stateIn()" turns Flow into hot StateFlow
     val venues = venueDao.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

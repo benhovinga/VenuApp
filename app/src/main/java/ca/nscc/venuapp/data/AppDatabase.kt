@@ -19,6 +19,6 @@ abstract class AppDatabase : RoomDatabase() {
                 instance ?: Room.databaseBuilder<AppDatabase>(
                     context.applicationContext, "venues.db"
                 ).build().also { instance = it }
-            }
+        }
     }
 }
