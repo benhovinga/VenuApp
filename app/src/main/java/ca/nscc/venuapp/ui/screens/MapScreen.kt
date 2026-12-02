@@ -27,7 +27,7 @@ import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
 @Composable
 fun MapScreen(
     viewModel: MainViewModel,
-    onVenueClick: (String) -> Unit, // called when marker is tapped
+    onVenueClick: (Int) -> Unit, // called when marker is tapped
     modifier: Modifier = Modifier
 ) {
     if (viewModel.mapViewportState == null) {
@@ -70,7 +70,7 @@ fun MapScreen(
                 iconSize = 0.3
                 iconAnchor = IconAnchor.BOTTOM
                 interactionsState.onClicked {
-                    onVenueClick("TestVenue123") // calls openVenueDetails and passes the dummy id
+                    onVenueClick(1) // calls openVenueDetails and passes the dummy id
                     true
                 }
             }

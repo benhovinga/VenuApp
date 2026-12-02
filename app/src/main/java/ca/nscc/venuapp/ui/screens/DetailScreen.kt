@@ -10,10 +10,10 @@ import ca.nscc.venuapp.MainViewModel
 @Composable
 fun DetailScreen(
     viewModel: MainViewModel,
-    venueId: String,
+    venueId: Int,
     modifier: Modifier = Modifier
 ) {
     Column(modifier = modifier) {
-        Text(text = "Detail Screen: $venueId") // for now just shows the passthrough
+        Text(text = "Detail Screen for Venue ID: $venueId") // for now just shows the passthrough
     }
 }

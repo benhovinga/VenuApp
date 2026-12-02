@@ -56,10 +56,10 @@ fun Navigation() {
     var currentScreen by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
     // ID of selected venue, if no venue is selected it is null.
-    var selectedVenueId by rememberSaveable { mutableStateOf<String?>(null) }
+    var selectedVenueId by rememberSaveable { mutableStateOf<Int?>(null) }
 
     // sets the selected venue to whatever id is passed to it.
-    val openVenueDetails: (String) -> Unit = { id -> selectedVenueId = id }
+    val openVenueDetails: (Int) -> Unit = { id -> selectedVenueId = id }
 
     // Initialize view model here and pass into screens
     val viewModel: MainViewModel = viewModel()
@@ -180,6 +180,7 @@ fun Navigation() {
                 AppDestinations.SEARCH -> {
                     SearchScreen(
                         viewModel = viewModel,
+                        onVenueClick = openVenueDetails,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
@@ -187,6 +188,7 @@ fun Navigation() {
                 AppDestinations.FAVORITES -> {
                     FavoritesScreen(
                         viewModel = viewModel,
+                        onVenueClick = openVenueDetails,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
