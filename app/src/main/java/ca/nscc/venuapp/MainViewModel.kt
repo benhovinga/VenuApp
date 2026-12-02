@@ -10,12 +10,16 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import ca.nscc.venuapp.data.AppDatabase
+import ca.nscc.venuapp.data.entity.Venue
 import ca.nscc.venuapp.data.seedVenuesIfEmpty
 import com.mapbox.geojson.Point
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.mapbox.maps.extension.compose.animation.viewport.MapViewportState
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -35,12 +39,31 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     //The below vals are the exposed table from venues.json
     //venues.json lives at app/src/main/assets and is packaged as an APK
-    //It lives inside the app on the users device. See favourites screen for example of display all names
+    //It lives inside the app on the user's device. See favourites screen for example of display all names
     private val venueDao = AppDatabase.get(app).venueDao()
 
     //This line ".stateIn()" turns Flow into hot StateFlow
     val venues = venueDao.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    //Search query prototype. Example of StateFlow with db. to be deleted
+    // What the user has typed in the search box
+    private val _searchQuery = MutableStateFlow("")
+    val searchQuery: StateFlow<String> = _searchQuery
+
+    fun onSearchQueryChange(text: String) {
+        _searchQuery.value = text
+    }
+
+    // Venues whose name matches the search text
+    val searchResults: StateFlow<List<Venue>> =
+        combine(venues, searchQuery) { allVenues, query ->
+            if (query.isBlank()) {
+                allVenues
+            } else {
+                allVenues.filter { it.name.contains(query, ignoreCase = true) }
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     @SuppressLint("MissingPermission") // silence warning
     fun refreshLocation() {
