@@ -1,0 +1,118 @@
+{
+  "venues": [
+    {
+      "name": "Bearly's House of Blues & Ribs",
+      "description": "Cozy, upbeat blues and roots venue paired with ribs and pub fare.",
+      "location": {
+        "address": "1579 Grafton St, Halifax, NS B3J 2C3",
+        "lat": 44.6454585,
+        "long": -63.5744406
+      },
+      "hours": {
+        "monday": "4pm-12am",
+        "tuesday": "4pm-12am",
+        "wednesday": "4pm-2am",
+        "thursday": "4pm-12am",
+        "friday": "4pm-2am",
+        "saturday": "4pm-2am",
+        "sunday": "4pm-12am"
+      },
+      "size": "small",
+      "phoneNumber": "9024232526",
+      "website": "https://www.bearlys.ca/",
+      "musicType": "Blues, Jazz, Funk"
+    },
+    {
+      "name": "The Carleton",
+      "description": "Intimate, award-winning listening room hosting singer-songwriters, roots, and eclectic acts; women-owned with full food and cocktails.",
+      "location": {
+        "address": "1685 Argyle St, Halifax, NS B3J 2B5",
+        "lat": 44.647002,
+        "long": -63.574672
+      },
+      "hours": {
+        "monday": "Closed",
+        "tuesday": "Closed",
+        "wednesday": "5pm-10pm",
+        "thursday": "5pm-10pm",
+        "friday": "5pm-12am",
+        "saturday": "5pm-12am",
+        "sunday": "5pm-10pm"
+      },
+      "size": "small",
+      "phoneNumber": "9024226335",
+      "website": "https://www.thecarleton.ca/",
+      "image": "",
+      "musicType": "Singer-songwriters, Rock, Jazz, Electronic"
+    },
+    {
+      "name": "Light House Arts Centre",
+      "description": "The Light House Arts Centre is a large multi-level, multi-discipline cultural hub in the heart of downtown Halifax, Nova Scotia.",
+      "location": {
+        "address": "1800 Argyle St 2nd Floor, Halifax, NS B3J 3N8",
+        "lat": 44.6481875,
+        "long": -63.5756516
+      },
+      "hours": {
+        "monday": "",
+        "tuesday": "",
+        "wednesday": "",
+        "thursday": "",
+        "friday": "",
+        "saturday": "",
+        "sunday": ""
+      },
+      "size": "medium",
+      "phoneNumber": "9025361918",
+      "website": "https://www.lighthouseartscentre.ca/",
+      "image": "",
+      "musicType": "Variety"
+    },
+    {
+      "name": "The Lower Deck",
+      "description": "Classic multi-level waterfront pub with East Coast and maritime live music.",
+      "location": {
+        "address": "1887 Upper Water St, Halifax, NS B3J 1S9",
+        "lat": 44.650568,
+        "long": -63.573121
+      },
+      "hours": {
+        "monday": "Closed",
+        "tuesday": "Closed",
+        "wednesday": "5pm-12am",
+        "thursday": "5pm-12:30am",
+        "friday": "5pm-2am",
+        "saturday": "5pm-2am",
+        "sunday": "5pm-12:30"
+      },
+      "size": "medium",
+      "phoneNumber": "9024251501",
+      "website": "http://www.lowerdeck.ca/",
+      "image": "",
+      "musicType": "East Coast, Shanties, Covers"
+    },
+    {
+      "name": "The Old Triangle Irish Alehouse",
+      "description": "Traditional Irish pub featuring soloists, bands, and East Coast sessions.",
+      "location": {
+        "address": "5136 Prince St, Halifax, NS B3J 1L4",
+        "lat": 44.64749,
+        "long": -63.57241
+      },
+      "hours": {
+        "monday": "11am-10:30pm",
+        "tuesday": "11am-11:30pm",
+        "wednesday": "11am-11:30pm",
+        "thursday": "11am-11:30pm",
+        "friday": "11am-1:30am",
+        "saturday": "11am-1:30",
+        "sunday": "11am-11:00pm"
+      },
+      "size": "small",
+      "phoneNumber": "9024924900",
+      "website": "https://oldtriangle.com/",
+      "image": "",
+      "musicType": "East Coast, Traditional Irish, Shanties, Covers"
+    }
+  ]
+}
