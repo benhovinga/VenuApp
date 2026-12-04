@@ -28,6 +28,12 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
+import android.telephony.PhoneNumberUtils
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.unit.sp
+
 
 
 @Composable
@@ -43,17 +49,20 @@ fun DetailScreen(
 
 
         Column(
-            modifier = modifier.padding(4.dp),
+            modifier = modifier
+                .padding(6.dp)
         ) {
+
+            Spacer(modifier = Modifier.size(6.dp))
 
             // Name
             Text(
-                modifier = Modifier.padding(12.dp),
                 text = activeVenue.name,
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onBackground,
-                textAlign = TextAlign.Left
+                textAlign = TextAlign.Left,
+                modifier = Modifier.padding(vertical = 8.dp)
             )
 
 
@@ -76,7 +85,7 @@ fun DetailScreen(
                 }
             }
 
-            Spacer(modifier = Modifier.size(20.dp))
+            Spacer(modifier = Modifier.size(12.dp))
 
             Column() {
                 // Description
@@ -88,7 +97,7 @@ fun DetailScreen(
                     textAlign = TextAlign.Left
                 )
 
-                Spacer(modifier = Modifier.size(20.dp))
+                Spacer(modifier = Modifier.size(12.dp))
 
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     // Icon
@@ -147,6 +156,112 @@ fun DetailScreen(
                         Text("Add to Favorites")
                     }
                 }
+
+
+                // Contact info card, Clicks do nothing right now.
+                Column() {
+                    Text(
+                        modifier = Modifier.padding(6.dp),
+                        text = "Contact",
+                        style = MaterialTheme.typography.headlineSmall,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = TextAlign.Left,
+                    )
+
+                    Card(
+                        modifier = Modifier
+                            .padding(4.dp)
+                            .fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.tertiary),
+                        elevation = CardDefaults.cardElevation(4.dp)
+                    ) {
+
+                        Column(modifier = Modifier.padding(4.dp)) {
+
+                            // First section for Phone number
+                            Row(verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.clickable() {}) {
+                                Icon(
+                                    painterResource(R.drawable.ic_phone),
+                                    contentDescription = "phone icon",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(12.dp)
+                                )
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Phone",
+                                        fontWeight = FontWeight.Light
+                                    )
+
+                                    val formattedNumber = PhoneNumberUtils.formatNumber(activeVenue.phoneNumber, "CA")
+                                    Text(
+                                        text = formattedNumber,
+                                        fontWeight = FontWeight.Bold,
+                                    )
+
+                                }
+
+                                // Open new window Icon on right side
+                                Icon(
+                                    painterResource(R.drawable.ic_openwindow),
+                                    contentDescription = "open new window icon",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(12.dp)
+                                )
+                            } // end first section
+
+
+                            // Divide the sections
+                            HorizontalDivider(
+                                modifier = Modifier.padding(8.dp),
+                                thickness = 1.dp,
+                                color = MaterialTheme.colorScheme.surface
+                            )
+
+
+                            // Second section for Website
+                            Row(verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.clickable() {}) {
+                                Icon(
+                                    painterResource(R.drawable.ic_globe),
+                                    contentDescription = "website icon",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(12.dp)
+                                )
+
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = "Website",
+                                        fontWeight = FontWeight.Light
+                                    )
+
+                                    // text auto sizes for long URLs
+                                    Text(
+                                        text = activeVenue.website,
+                                        fontWeight = FontWeight.Bold,
+                                        maxLines = 1,
+                                        autoSize = TextAutoSize.StepBased(
+                                            minFontSize = 10.sp,
+                                            maxFontSize = 16.sp
+                                        )
+                                    )
+                                }
+
+                                // Open new window Icon on right side
+                                Icon(
+                                    painterResource(R.drawable.ic_openwindow),
+                                    contentDescription = "open new window icon",
+                                    tint = MaterialTheme.colorScheme.primary,
+                                    modifier = Modifier.padding(12.dp)
+                                )
+                            } // end second section
+                        }
+                    }
+                }
+
             }
         }
     }
