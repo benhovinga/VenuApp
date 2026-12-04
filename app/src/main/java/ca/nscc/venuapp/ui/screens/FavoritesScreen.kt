@@ -1,6 +1,8 @@
 package ca.nscc.venuapp.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -17,6 +19,7 @@ import ca.nscc.venuapp.MainViewModel
 @Composable
 fun FavoritesScreen(
     viewModel: MainViewModel,
+    onVenueClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
@@ -32,7 +35,10 @@ fun FavoritesScreen(
                 Text(
                     text = venue.name,
                     style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)
+                    modifier = Modifier
+                        .clickable { onVenueClick(venue.uid)} // directs to the details page
+                        .fillMaxWidth() // makes the entire thing clickable not just the text
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
                 )
                 HorizontalDivider()
             }

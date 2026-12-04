@@ -1,5 +1,6 @@
 package ca.nscc.venuapp.ui.screens
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -19,6 +20,7 @@ import ca.nscc.venuapp.MainViewModel
 @Composable
 fun SearchScreen(
     viewModel: MainViewModel,
+    onVenueClick: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val query by viewModel.searchQuery.collectAsState()
@@ -43,7 +45,10 @@ fun SearchScreen(
         } else {
             LazyColumn {
                 items(results, key = { it.uid }) { venue ->
-                    Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
+                    Column(modifier = Modifier
+                        .clickable { onVenueClick(venue.uid)} // directs to the details page
+                        .fillMaxWidth() // makes the entire thing clickable not just the text
+                        .padding(horizontal = 16.dp, vertical = 12.dp)) {
                         Text(
                             text = venue.name,
                             style = MaterialTheme.typography.bodyLarge
