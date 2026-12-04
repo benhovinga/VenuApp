@@ -63,18 +63,6 @@ fun MapScreen(
             scaleBar = { },  // Disables scaleBar
         ) {
 
-            // Temporary map marker to redirect to details screen
-            val marker = rememberIconImage(key = "app_icon", painter = painterResource(id = R.drawable.app_icon))
-            PointAnnotation(point = Point.fromLngLat(-63.612694518751056, 44.6689754077971)) {
-                iconImage = marker
-                iconSize = 0.3
-                iconAnchor = IconAnchor.BOTTOM
-                interactionsState.onClicked {
-                    onVenueClick(1) // calls openVenueDetails and passes the dummy id
-                    true
-                }
-            }
-
             // Show the location puck if we have permissions.
             if (viewModel.hasLocationPermission) {
                 MapEffect(Unit) { mapView ->
