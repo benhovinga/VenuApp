@@ -1,10 +1,12 @@
 package ca.nscc.venuapp.ui.screens
 
 import androidx.compose.foundation.isSystemInDarkTheme
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.ui.res.painterResource
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
@@ -18,7 +20,6 @@ import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import com.mapbox.maps.Style
-import com.mapbox.maps.extension.compose.annotation.IconImage
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
@@ -30,6 +31,8 @@ fun MapScreen(
     onVenueClick: (Int) -> Unit, // called when marker is tapped
     modifier: Modifier = Modifier
 ) {
+    val venues by viewModel.venues.collectAsState()
+
     if (viewModel.mapViewportState == null) {
         viewModel.mapViewportState = rememberMapViewportState {
             setCameraOptions {
@@ -62,6 +65,30 @@ fun MapScreen(
             },
             scaleBar = { },  // Disables scaleBar
         ) {
+
+            val marker = rememberIconImage(
+                key = "app_icon",
+                painter = painterResource(id = R.drawable.app_icon)
+            )
+
+            venues
+                .filter { it.location.lat != 0.0 && it.location.lng != 0.0 }
+                .forEach { venue ->
+                    key(venue.uid) {
+                        PointAnnotation(
+                            point = Point.fromLngLat(venue.location.lng, venue.location.lat)
+                        ) {
+                            iconImage = marker
+                            iconSize = 0.3
+                            iconAnchor = IconAnchor.BOTTOM
+                            interactionsState.onClicked {
+                                onVenueClick(venue.uid)
+                                true
+                            }
+                        }
+                    }
+                }
+
 
             // Show the location puck if we have permissions.
             if (viewModel.hasLocationPermission) {
