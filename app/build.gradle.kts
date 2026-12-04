@@ -72,4 +72,8 @@ dependencies {
     implementation("androidx.room3:room3-runtime:$room_version")
     ksp("androidx.room3:room3-compiler:$room_version")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.9.0")
+
+    //Jetpack Compose/coil
+    implementation("io.coil-kt.coil3:coil-compose:3.1.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.1.0")
 }

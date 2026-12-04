@@ -7,7 +7,6 @@ import androidx.room3.RoomDatabase
 import ca.nscc.venuapp.data.dao.VenueDao
 import ca.nscc.venuapp.data.dao.FavoriteDao
 import ca.nscc.venuapp.data.entity.Venue
-import ca.nscc.venuapp.data.entity.Favorite
 
 @Database(entities = [Venue::class, Favorite::class], version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
