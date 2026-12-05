@@ -18,7 +18,7 @@ data class Venue(
     val size: String = "",
     val phoneNumber: String = "",
     val website: String = "",
-    val image: String = "",
+    val image: String? = null,
     val musicType: String = "",
 )
 
