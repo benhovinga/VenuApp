@@ -20,6 +20,7 @@
       "size": "small",
       "phoneNumber": "9024232526",
       "website": "https://www.bearlys.ca/",
+      "image": "file:///android_asset/venues/bearlys.webp",
       "musicType": "Blues, Jazz, Funk"
     },
     {
@@ -42,7 +43,7 @@
       "size": "small",
       "phoneNumber": "9024226335",
       "website": "https://www.thecarleton.ca/",
-      "image": "",
+      "image": "file:///android_asset/venues/theCarlton.webp",
       "musicType": "Singer-songwriters, Rock, Jazz, Electronic"
     },
     {
@@ -54,18 +55,18 @@
         "long": -63.5756516
       },
       "hours": {
-        "monday": "",
-        "tuesday": "",
-        "wednesday": "",
-        "thursday": "",
-        "friday": "",
-        "saturday": "",
-        "sunday": ""
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
       },
       "size": "medium",
       "phoneNumber": "9025361918",
       "website": "https://www.lighthouseartscentre.ca/",
-      "image": "",
+      "image": "file:///android_asset/venues/lightHouse.webp",
       "musicType": "Variety"
     },
     {
@@ -88,7 +89,7 @@
       "size": "medium",
       "phoneNumber": "9024251501",
       "website": "http://www.lowerdeck.ca/",
-      "image": "",
+      "image": "file:///android_asset/venues/theLowerDeck.webp",
       "musicType": "East Coast, Shanties, Covers"
     },
     {
@@ -111,8 +112,353 @@
       "size": "small",
       "phoneNumber": "9024924900",
       "website": "https://oldtriangle.com/",
-      "image": "",
+      "image": "file:///android_asset/venues/theOldTriangle.webp",
       "musicType": "East Coast, Traditional Irish, Shanties, Covers"
+    },
+    {
+      "name": "Durty Nelly's Irish Pub",
+      "description": "Lively Irish pub built in Ireland and shipped to Argyle Street, with live music most nights, kitchen ceilidhs and a Sunday trad session.",
+      "location": {
+        "address": "1645 Argyle St, Halifax, NS B3J 2B5",
+        "lat": 44.6462086,
+        "long": -63.5742029
+      },
+      "hours": {
+        "monday": "11:30am-2am",
+        "tuesday": "11:30am-2am",
+        "wednesday": "11:30am-2am",
+        "thursday": "11:30am-2am",
+        "friday": "11:30am-2am",
+        "saturday": "11:30am-2am",
+        "sunday": "11:30am-2am"
+      },
+      "size": "medium",
+      "phoneNumber": "9024067640",
+      "website": "https://durtynellys.ca/",
+      "image": "file:///android_asset/venues/durtyNellys.webp",
+      "musicType": "Traditional Irish, East Coast, Covers"
+    },
+    {
+      "name": "The Split Crow Pub",
+      "description": "Historic downtown tavern tracing its roots to 1749, known for cheap drink deals and toe-tapping East Coast bands.",
+      "location": {
+        "address": "1855 Granville St, Halifax, NS B3J 3L7",
+        "lat": 44.6494829,
+        "long": -63.5743461
+      },
+      "hours": {
+        "monday": "11:30am-12am",
+        "tuesday": "11:30am-12am",
+        "wednesday": "11:30am-12am",
+        "thursday": "11:30am-12am",
+        "friday": "11:30am-12am",
+        "saturday": "11:30am-12am",
+        "sunday": "11:30am-12am"
+      },
+      "size": "medium",
+      "phoneNumber": "9024224366",
+      "website": "http://www.splitcrow.com/",
+      "image": "file:///android_asset/venues/theSplitCrow.webp",
+      "musicType": "East Coast, Covers, Shanties"
+    },
+    {
+      "name": "Scotiabank Centre",
+      "description": "Atlantic Canada's largest arena, hosting major touring concerts, comedy and sports in downtown Halifax.",
+      "location": {
+        "address": "1800 Argyle St, Halifax, NS B3J 2V9",
+        "lat": 44.6482493,
+        "long": -63.5767567
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "large",
+      "phoneNumber": "9024511221",
+      "website": "https://www.scotiabank-centre.com/",
+      "image": "file:///android_asset/venues/scotiabankCentre.webp",
+      "musicType": "Variety, Rock, Pop, Country"
+    },
+    {
+      "name": "The Marquee Ballroom",
+      "description": "Gritty, much-loved North End standing room (about 750 capacity) for touring and local rock, roots and indie acts.",
+      "location": {
+        "address": "2037 Gottingen St, Halifax, NS B3K 3B1",
+        "lat": 44.6512631,
+        "long": -63.5820035
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "medium",
+      "phoneNumber": "9024292442",
+      "website": "https://2037gottingen.ca/marquee/",
+      "image": "file:///android_asset/venues/theMarquee.webp",
+      "musicType": "Rock, Indie, Roots, Electronic"
+    },
+    {
+      "name": "Seahorse Tavern",
+      "description": "Nova Scotia's oldest bar (since 1948), now in the basement under the Marquee, with late-night bands, DJs and tribute nights.",
+      "location": {
+        "address": "2037 Gottingen St, Halifax, NS B3K 3B1",
+        "lat": 44.6512631,
+        "long": -63.5820035
+      },
+      "hours": {
+        "monday": "Closed",
+        "tuesday": "Closed",
+        "wednesday": "Closed",
+        "thursday": "9pm-2am",
+        "friday": "9pm-2am",
+        "saturday": "9pm-2am",
+        "sunday": "Closed"
+      },
+      "size": "small",
+      "phoneNumber": "9024064255",
+      "website": "https://theseahorsetavern.ca/",
+      "image": "file:///android_asset/venues/theSeahorse.webp",
+      "musicType": "Indie, Rock, Punk, DJ Nights"
+    },
+    {
+      "name": "Rebecca Cohn Auditorium",
+      "description": "1,023-seat concert hall at the Dalhousie Arts Centre and home of Symphony Nova Scotia, also hosting touring singers and bands.",
+      "location": {
+        "address": "6101 University Ave, Halifax, NS B3H 4R2",
+        "lat": 44.6376441,
+        "long": -63.5885944
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "large",
+      "phoneNumber": "9024943820",
+      "website": "https://www.dal.ca/artscentre",
+      "image": "file:///android_asset/venues/rebeccaCohn.webp",
+      "musicType": "Symphony, Classical, Folk, Touring Acts"
+    },
+    {
+      "name": "Joseph Strug Concert Hall",
+      "description": "Acoustically acclaimed 300-seat chamber hall opened in 2023 at the Dalhousie Arts Centre, with recitals, jazz and candlelight concerts.",
+      "location": {
+        "address": "1385 Seymour St, Halifax, NS B3H 3M6",
+        "lat": 44.6381513,
+        "long": -63.5890426
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "medium",
+      "phoneNumber": "9024942211",
+      "website": "https://www.dal.ca/artscentre",
+      "image": "file:///android_asset/venues/josephStrug.webp",
+      "musicType": "Classical, Chamber, Jazz"
+    },
+    {
+      "name": "The Loose Cannon",
+      "description": "Scottish public house on pedestrian Argyle Street with 75+ Scotches, a big patio and no-cover local bands on Saturdays.",
+      "location": {
+        "address": "1566 Argyle St, Halifax, NS B3J 2B3",
+        "lat": 44.6452203,
+        "long": -63.5741219
+      },
+      "hours": {
+        "monday": "4pm-2am",
+        "tuesday": "4pm-2am",
+        "wednesday": "4pm-2am",
+        "thursday": "4pm-2am",
+        "friday": "4pm-2am",
+        "saturday": "4pm-2am",
+        "sunday": "4pm-2am"
+      },
+      "size": "small",
+      "phoneNumber": "9024078797",
+      "website": "https://theloosecannon.ca/",
+      "image": "file:///android_asset/venues/theLooseCanon.webp",
+      "musicType": "Local Bands, Rock, Celtic"
+    },
+    {
+      "name": "Economy Shoe Shop",
+      "description": "Iconic Argyle Street bar-restaurant with a no-cover Tuesday night jazz residency in the basement.",
+      "location": {
+        "address": "1663 Argyle St, Halifax, NS B3J 2B5",
+        "lat": 44.6464472,
+        "long": -63.5742861
+      },
+      "hours": {
+        "monday": "Closed",
+        "tuesday": "4pm-12am",
+        "wednesday": "4pm-12am",
+        "thursday": "11:30am-12am",
+        "friday": "11:30am-3:30am",
+        "saturday": "11:30am-3:30am",
+        "sunday": "11:30am-12am"
+      },
+      "size": "small",
+      "phoneNumber": "9024048934",
+      "website": "https://economyshoeshop.ca/",
+      "image": "file:///android_asset/venues/economyShoeShop.webp",
+      "musicType": "Jazz"
+    },
+    {
+      "name": "Gus' Pub",
+      "description": "Scruffy, beloved North End dive with a small stage for punk, metal and indie bands, drag nights and all-ages shows.",
+      "location": {
+        "address": "2605 Agricola St, Halifax, NS B3K 4C7",
+        "lat": 44.6556713,
+        "long": -63.593794
+      },
+      "hours": {
+        "monday": "10am-12am",
+        "tuesday": "10am-12am",
+        "wednesday": "10am-12am",
+        "thursday": "10am-12am",
+        "friday": "10am-12am",
+        "saturday": "10am-12am",
+        "sunday": "12pm-12am"
+      },
+      "size": "small",
+      "phoneNumber": "9024237786",
+      "website": "https://www.facebook.com/guspubandgrill/",
+      "image": "file:///android_asset/venues/gusPub.webp",
+      "musicType": "Punk, Metal, Indie, Rock"
+    },
+    {
+      "name": "The Bus Stop Theatre",
+      "description": "Intimate co-op black box on Gottingen Street hosting music, theatre, film and experimental performance.",
+      "location": {
+        "address": "2203 Gottingen St, Halifax, NS B3K 3B5",
+        "lat": 44.6532534,
+        "long": -63.5849615
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "small",
+      "phoneNumber": "18886391169",
+      "website": "https://thebusstoptheatre.org/",
+      "image": "file:///android_asset/venues/theBusStop.webp",
+      "musicType": "Variety, Experimental, Jazz"
+    },
+    {
+      "name": "Halifax Forum",
+      "description": "Historic multi-use arena complex hosting concerts, beer and music festivals, and the annual Christmas at the Forum market.",
+      "location": {
+        "address": "2901 Windsor St, Halifax, NS B3K 5E8",
+        "lat": 44.6552193,
+        "long": -63.6039214
+      },
+      "hours": {
+        "monday": "TBD",
+        "tuesday": "TBD",
+        "wednesday": "TBD",
+        "thursday": "TBD",
+        "friday": "TBD",
+        "saturday": "TBD",
+        "sunday": "TBD"
+      },
+      "size": "large",
+      "phoneNumber": "9024904614",
+      "website": "https://www.halifaxforum.ca/",
+      "image": "file:///android_asset/venues/halifaxForum.webp",
+      "musicType": "Variety"
+    },
+    {
+      "name": "The Stubborn Goat Gastropub",
+      "description": "Busy two-level gastropub with local craft beer, upscale comfort food and live music Thursday through Saturday.",
+      "location": {
+        "address": "1580 Argyle St, Halifax, NS B3J 2B3",
+        "lat": 44.6454803,
+        "long": -63.5741249
+      },
+      "hours": {
+        "monday": "11:30am-12am",
+        "tuesday": "11:30am-12am",
+        "wednesday": "11:30am-12am",
+        "thursday": "11:30am-12am",
+        "friday": "11:30am-1am",
+        "saturday": "10:30am-1am",
+        "sunday": "10:30am-12am"
+      },
+      "size": "medium",
+      "phoneNumber": "9024054554",
+      "website": "https://www.stubborngoat.ca/",
+      "image": "file:///android_asset/venues/theStubbornGoat.webp",
+      "musicType": "Acoustic, Covers, East Coast"
+    },
+    {
+      "name": "The Narrows Public House",
+      "description": "Traditional Nova Scotian pub in an 1896 heritage home, with cask ales and live Maritime folk and fiddle sessions.",
+      "location": {
+        "address": "2720 Gottingen St, Halifax, NS B3K 3C7",
+        "lat": 44.6587975,
+        "long": -63.5937546
+      },
+      "hours": {
+        "monday": "11am-12am",
+        "tuesday": "Closed",
+        "wednesday": "11am-12am",
+        "thursday": "11am-12am",
+        "friday": "11am-1am",
+        "saturday": "11am-1am",
+        "sunday": "11am-12am"
+      },
+      "size": "small",
+      "phoneNumber": "9024072475",
+      "website": "https://www.thenarrowspublichouse.ca/",
+      "image": "file:///android_asset/venues/theNarrows.webp",
+      "musicType": "Maritime Folk, Traditional, Fiddle"
+    },
+    {
+      "name": "The Auction House",
+      "description": "Argyle Street pub in a historic building with 26 local taps, daily charity auctions and live bands on weekends.",
+      "location": {
+        "address": "1726 Argyle St, Halifax, NS B3J 2B3",
+        "lat": 44.647764,
+        "long": -63.575305
+      },
+      "hours": {
+        "monday": "Closed",
+        "tuesday": "Closed",
+        "wednesday": "5pm-10pm",
+        "thursday": "5pm-11pm",
+        "friday": "5pm-10pm",
+        "saturday": "5pm-10pm",
+        "sunday": "5pm-12am"
+      },
+      "size": "medium",
+      "phoneNumber": "9024311726",
+      "website": "https://www.auctionhousehalifax.com/",
+      "image": "file:///android_asset/venues/theAuctionHouse.webp",
+      "musicType": "Covers, Party Bands"
     }
   ]
 }
