@@ -1,4 +1,4 @@
-package ca.nscc.venuapp.components
+package ca.nscc.venuapp.ui.components
 
 import android.Manifest
 import android.util.Log
