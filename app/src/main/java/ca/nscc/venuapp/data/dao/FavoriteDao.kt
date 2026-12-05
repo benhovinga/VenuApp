@@ -30,4 +30,7 @@ interface FavoriteDao {
 
     @Query("DELETE FROM favorites WHERE venueId = :venueId")
     suspend fun remove(venueId: Int)
+
+    @Query("SELECT EXISTS(SELECT 1 FROM favorites WHERE venueId = :venueId)")
+    suspend fun isFavorite(venueId: Int): Boolean
 }

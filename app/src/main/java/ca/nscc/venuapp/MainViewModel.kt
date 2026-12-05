@@ -81,7 +81,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     fun toggleFavorite(venue: Venue) {
         viewModelScope.launch {
-            if (venue.uid in favoriteIds.value) {
+            if (favoriteDao.isFavorite(venue.uid)) {
                 favoriteDao.remove(venue.uid)
             } else {
                 favoriteDao.add(Favorite(venueId = venue.uid))

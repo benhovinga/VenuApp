@@ -44,6 +44,7 @@ fun DetailScreen(
 ) {
     val venues by viewModel.venues.collectAsState()
     val activeVenue = venues.firstOrNull { it.uid == venueId }
+    val favoriteIds by viewModel.favoriteIds.collectAsState()
 
     activeVenue?.let {
 
@@ -140,20 +141,22 @@ fun DetailScreen(
                         Text("View On Map")
                     }
 
+                    val isFavorite = activeVenue.uid in favoriteIds
+
                     ElevatedButton(
                         modifier = Modifier.weight(1f),
-                        onClick = {},
+                        onClick = { viewModel.toggleFavorite(activeVenue) },
                         colors = ButtonDefaults.elevatedButtonColors(
                             containerColor = MaterialTheme.colorScheme.surface,
                             contentColor = MaterialTheme.colorScheme.primary
                         )
                     ) {
                         Icon(
-                            painterResource(R.drawable.ic_heartplus),
-                            contentDescription = "Add to fav icon"
+                            painterResource(if (isFavorite) R.drawable.ic_heart else R.drawable.ic_heartplus),
+                            contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites"
                         )
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
-                        Text("Add to Favorites")
+                        Text(if (isFavorite) "Favorited" else "Add to Favorites")
                     }
                 }
 
