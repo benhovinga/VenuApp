@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
+import ca.nscc.venuapp.ui.components.VenueListItem
 
 @OptIn (ExperimentalMaterial3Api::class)
 @Composable
@@ -66,19 +67,9 @@ fun SearchScreen(
         ) {
             LazyColumn {
                 items(results, key = { it.uid }) { venue ->
-                    ListItem(
-                        headlineContent = { Text(venue.name) },
-                        supportingContent = { Text(venue.musicType) },
-                        leadingContent = {
-                            Image(
-                                // TODO: Replace with venue image
-                                painter = painterResource(R.drawable.app_icon),
-                                contentDescription = null,
-                                modifier = Modifier.size(40.dp)
-                            )
-                        },
+                    VenueListItem(
+                        venue = venue,
                         modifier = Modifier
-                            .padding(5.dp)
                             .clickable {
                                 onVenueClick(venue.uid)
                                 expanded = false
@@ -104,19 +95,9 @@ fun SearchScreen(
             } else {
                 LazyColumn {
                     items(results, key = { it.uid }) { venue ->
-                        ListItem(
-                            headlineContent = { Text(venue.name) },
-                            supportingContent = { Text(venue.musicType) },
-                            leadingContent = {
-                                Image(
-                                    // TODO: Replace with venue image
-                                    painter = painterResource(R.drawable.app_icon),
-                                    contentDescription = null,
-                                    modifier = Modifier.size(40.dp)
-                                )
-                            },
+                        VenueListItem(
+                            venue = venue,
                             modifier = Modifier
-                                .padding(5.dp)
                                 .clickable {
                                     onVenueClick(venue.uid)
                                     expanded = false

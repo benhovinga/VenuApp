@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.DropdownMenu
@@ -21,8 +22,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import ca.nscc.venuapp.MainViewModel
+import ca.nscc.venuapp.ui.components.VenueListItem
+
 @Composable
 fun FavoritesScreen(
     viewModel: MainViewModel,
@@ -34,33 +39,26 @@ fun FavoritesScreen(
     if (favorites.isEmpty()) {
         Text(
             text = "No favorite venues yet",
+            textAlign = TextAlign.Center,
             modifier = modifier.padding(16.dp)
         )
     } else {
         LazyColumn(modifier = modifier.fillMaxSize()) {
             items(favorites, key = { it.uid }) { venue ->
-
                 var expanded by remember { mutableStateOf(false) }
 
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth() // makes the whole row clickable, not just the text
-                        .clickable { onVenueClick(venue.uid) } // opens the details page
-                        .padding(horizontal = 16.dp, vertical = 12.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = venue.name,
-                        style = MaterialTheme.typography.bodyLarge,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Box {
+                VenueListItem(
+                    venue = venue,
+                    modifier = Modifier.clickable {
+                        onVenueClick(venue.uid)
+                    },
+                    trailingContent = {
                         Text(
                             text = "⋮",
                             style = MaterialTheme.typography.titleLarge,
                             modifier = Modifier
                                 .clickable { expanded = true }
-                                .padding(horizontal = 12.dp, vertical = 4.dp)
+                                .padding(horizontal = 12.dp)
                         )
 
                         DropdownMenu(
@@ -76,8 +74,8 @@ fun FavoritesScreen(
                             )
                         }
                     }
-                }
-                HorizontalDivider()
+                )
+
             }
         }
     }
