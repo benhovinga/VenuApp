@@ -4,6 +4,7 @@ import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -20,15 +21,19 @@ import com.mapbox.maps.plugin.locationcomponent.createDefault2DPuck
 import com.mapbox.maps.plugin.locationcomponent.location
 import com.mapbox.maps.plugin.viewport.data.FollowPuckViewportStateOptions
 import com.mapbox.maps.Style
+import com.mapbox.maps.dsl.cameraOptions
 import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
+import com.mapbox.maps.plugin.animation.MapAnimationOptions
 
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @Composable
 fun MapScreen(
     viewModel: MainViewModel,
     onVenueClick: (Int) -> Unit, // called when marker is tapped
+    onZoomFinished: () -> Unit,
+    zoomToVenueId: Int?,
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
@@ -107,6 +112,22 @@ fun MapScreen(
                                 .build()
                         )
                     }
+                }
+            }
+
+            LaunchedEffect(zoomToVenueId) {
+                val venue = venues.firstOrNull {it.uid == zoomToVenueId}
+
+                venue?.let {
+                    mapViewportState.easeTo(
+                        cameraOptions = cameraOptions {
+                            center(Point.fromLngLat(venue.location.lng, venue.location.lat))
+                            zoom(17.5)
+                            pitch(null)
+                        },
+                        MapAnimationOptions.mapAnimationOptions { duration(2000) }
+                    )
+                    onZoomFinished()
                 }
             }
         }

@@ -1,4 +1,4 @@
-package ca.nscc.venuapp.components
+package ca.nscc.venuapp.ui.components
 
 import android.Manifest
 import android.util.Log
@@ -55,11 +55,21 @@ fun Navigation() {
     // Navigation
     var currentScreen by rememberSaveable { mutableStateOf(AppDestinations.MAP) }
 
-    // ID of selected venue, if no venue is selected it is null.
+    // ID of selected venue to view its details, if no venue is selected it is null.
     var selectedVenueId by rememberSaveable { mutableStateOf<Int?>(null) }
 
     // sets the selected venue to whatever id is passed to it.
     val openVenueDetails: (Int) -> Unit = { id -> selectedVenueId = id }
+
+    // ID of selected venue to view on map, if no venue is selected it is null.
+    var viewOnMapVenueId by rememberSaveable { mutableStateOf<Int?>(null) }
+
+    // Closes details, sets the id, switches to map
+    val viewOnMapZoom: (Int) -> Unit = { id ->
+        selectedVenueId = null
+        viewOnMapVenueId = id
+        currentScreen = AppDestinations.MAP
+    }
 
     // Initialize view model here and pass into screens
     val viewModel: MainViewModel = viewModel()
@@ -165,6 +175,7 @@ fun Navigation() {
             DetailScreen(
                 viewModel = viewModel,
                 venueId = venueId,
+                onViewOnMap = viewOnMapZoom,
                 modifier = Modifier.padding(innerPadding)
             )
         } else {
@@ -172,7 +183,9 @@ fun Navigation() {
                 AppDestinations.MAP -> {
                     MapScreen(
                         viewModel = viewModel,
-                        onVenueClick = openVenueDetails, // we can also use this on the favourites screen when someone clicks a venue
+                        onVenueClick = openVenueDetails,
+                        onZoomFinished = { viewOnMapVenueId = null},// reset value after it's done
+                        zoomToVenueId = viewOnMapVenueId,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }

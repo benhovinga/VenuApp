@@ -38,11 +38,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 
-
 @Composable
 fun DetailScreen(
     viewModel: MainViewModel,
     venueId: Int,
+    onViewOnMap: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
@@ -137,7 +137,9 @@ fun DetailScreen(
 
                     ElevatedButton(
                         modifier = Modifier.weight(1f),
-                        onClick = {},
+                        onClick = {
+                            onViewOnMap(venueId)
+                        },
                         colors = ButtonDefaults.elevatedButtonColors(
                             containerColor = MaterialTheme.colorScheme.surface,
                             contentColor = MaterialTheme.colorScheme.primary,
