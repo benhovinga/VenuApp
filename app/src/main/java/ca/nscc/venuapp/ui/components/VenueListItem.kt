@@ -30,6 +30,6 @@ fun VenueListItem(
             )
         },
         trailingContent = trailingContent,
-        modifier = modifier.padding(5.dp)
+        modifier = modifier.padding(horizontal = 10.dp, vertical = 5.dp)
     )
 }
