@@ -34,12 +34,11 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.unit.sp
 
-
-
 @Composable
 fun DetailScreen(
     viewModel: MainViewModel,
     venueId: Int,
+    onViewOnMap: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
@@ -127,7 +126,9 @@ fun DetailScreen(
 
                     ElevatedButton(
                         modifier = Modifier.weight(1f),
-                        onClick = {},
+                        onClick = {
+                            onViewOnMap(venueId)
+                        },
                         colors = ButtonDefaults.elevatedButtonColors(
                             containerColor = MaterialTheme.colorScheme.surface,
                             contentColor = MaterialTheme.colorScheme.primary,
