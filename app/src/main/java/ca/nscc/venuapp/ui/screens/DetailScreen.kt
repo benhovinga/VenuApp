@@ -30,10 +30,13 @@ import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.R
 import android.telephony.PhoneNumberUtils
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
-
+import coil3.compose.AsyncImage
 
 
 @Composable
@@ -52,6 +55,7 @@ fun DetailScreen(
         Column(
             modifier = modifier
                 .padding(6.dp)
+                .verticalScroll(rememberScrollState())
         ) {
 
             Spacer(modifier = Modifier.size(6.dp))
@@ -66,6 +70,12 @@ fun DetailScreen(
                 modifier = Modifier.padding(vertical = 8.dp)
             )
 
+            AsyncImage(
+                model = activeVenue.image,
+                contentDescription = "venue image",
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.height(200.dp).padding(horizontal = 4.dp, vertical = 8.dp)
+            )
 
             // each music type gets a little card. FlowRow allows them to wrap like TextWrap if there's too many to fit in 1 row.
             FlowRow(modifier = Modifier.fillMaxWidth()) {
@@ -152,7 +162,7 @@ fun DetailScreen(
                         )
                     ) {
                         Icon(
-                            painterResource(if (isFavorite) R.drawable.ic_heart else R.drawable.ic_heartplus),
+                            painterResource(if (isFavorite) R.drawable.ic_heartfilled else R.drawable.ic_heartplus),
                             contentDescription = if (isFavorite) "Remove from favorites" else "Add to favorites"
                         )
                         Spacer(Modifier.size(ButtonDefaults.IconSpacing))
