@@ -36,6 +36,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
+import ca.nscc.venuapp.ui.components.TextPill
 import coil3.compose.AsyncImage
 
 @Composable
@@ -79,20 +80,12 @@ fun DetailScreen(
 
             // each music type gets a little card. FlowRow allows them to wrap like TextWrap if there's too many to fit in 1 row.
             FlowRow(modifier = Modifier.fillMaxWidth()) {
-
                 activeVenue.musicType.split(",").forEach { type ->
-                    Card(
+                    TextPill(
+                        text = type.trim(),
                         modifier = Modifier
-                            .padding(4.dp),
-                        shape = RoundedCornerShape(8.dp),
-                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.tertiary),
-                        elevation = CardDefaults.cardElevation(4.dp)
-                    ) {
-                        Text(
-                            modifier = Modifier.padding(4.dp),
-                            text = type.trim()
-                        )
-                    }
+                            .padding(4.dp)
+                    )
                 }
             }
 
