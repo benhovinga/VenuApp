@@ -3,6 +3,7 @@ package ca.nscc.venuapp.ui.components
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -60,30 +62,40 @@ fun FeaturedVenueListItem(
                         )
                     )
             )
-            // Venu name
-            Text(
-                text = venue.musicType,
-                color = Color.White,
-                fontSize = 16.sp,
-                fontWeight = FontWeight.Light,
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(16.dp)
-            )
+            // Text over image
+            Row(
+                modifier = Modifier.align(Alignment.BottomStart).padding(8.dp)
+            ) {
+                venue.musicType.split(",").forEach { type ->
+                    Pill(
+                        modifier = Modifier
+                            .padding(2.dp)
+                    ){
+                        Text(
+                            text = type.trim(),
+                            fontSize = 10.sp,
+                            modifier = Modifier.padding(horizontal = 10.dp),
+                        )
+                    }
+                }
+            }
         }
+        // Below image
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp)
         ) {
-
             Text(
                 text = venue.name,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
             )
+
             Text(
                 text = venue.location.address,
+                fontStyle = FontStyle.Italic,
+                modifier = Modifier.padding(top = 4.dp)
             )
         }
     }
