@@ -1,17 +1,13 @@
 package ca.nscc.venuapp.ui.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,19 +17,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import ca.nscc.venuapp.R
 import ca.nscc.venuapp.data.entity.Venue
 import coil3.compose.AsyncImage
 
 @Composable
 fun FeaturedVenueListItem(
     venue: Venue,
-    modifier: Modifier = Modifier,
-    trailingContent:  @Composable (() -> Unit)? = null
+    modifier: Modifier = Modifier
 ) {
     Column(
         modifier = modifier
@@ -95,20 +88,3 @@ fun FeaturedVenueListItem(
         }
     }
 }
-
-
-
-
-//    ListItem(
-//        headlineContent = { Text(venue.name) },
-//        supportingContent = { Text(venue.musicType) },
-//        leadingContent = {
-//            Image(
-//                painter = painterResource(R.drawable.app_icon),
-//                contentDescription = null,
-//                modifier = Modifier.size(40.dp)
-//            )
-//        },
-//        trailingContent = trailingContent,
-//        modifier = modifier.padding(horizontal = 10.dp, vertical = 5.dp)
-//    )
