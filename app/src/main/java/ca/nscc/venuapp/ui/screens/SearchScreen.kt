@@ -27,6 +27,7 @@ import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ca.nscc.venuapp.MainViewModel
+import ca.nscc.venuapp.ui.components.FeaturedVenueListItem
 import ca.nscc.venuapp.ui.components.VenueListItem
 
 @OptIn (ExperimentalMaterial3Api::class)
@@ -90,7 +91,7 @@ fun SearchScreen(
             )
             LazyColumn {
                 items(featuredVenues, key = { it.uid }) { venue ->
-                    VenueListItem(
+                    FeaturedVenueListItem(
                         venue = venue,
                         modifier = Modifier
                             .clickable {
