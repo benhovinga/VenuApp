@@ -27,40 +27,59 @@ import kotlinx.coroutines.launch
 import kotlin.collections.emptyList
 
 class MainViewModel(app: Application) : AndroidViewModel(app) {
-    private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(app)
+    // ----- Mapping and location related -----
 
+    private val fusedLocationClient = LocationServices.getFusedLocationProviderClient(app)
     var hasLocationPermission by mutableStateOf<Boolean>(false)
     var location by mutableStateOf<Location?>(null)
         private set
-
     var mapViewportState by mutableStateOf<MapViewportState?>(null)
-
     var savedCenter: Point? = null
     var savedZoom: Double? = null
+
+    @SuppressLint("MissingPermission") // silence warning
+    fun refreshLocation() {
+        fusedLocationClient
+            .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
+            .addOnSuccessListener { result ->
+                location = result
+                val latlng = "latitude: ${location?.latitude}, longitude: ${location?.longitude}"
+                Log.i("MainViewModel", "Phone is location at $latlng.")
+            }
+    }
+
+
+    // ----- Database related properties -----
 
     //The below vals are the exposed table from venues.json
     //venues.json lives at app/src/main/assets and is packaged as an APK
     //It lives inside the app on the user's device. See favourites screen for example of display all names
     private val db = AppDatabase.get(app)
     private val venueDao = db.venueDao()
+    private val favoriteDao = db.favoriteDao()
+
+
+    // ----- Venue related -----
 
     //This line ".stateIn()" turns Flow into hot StateFlow
     val venues = venueDao.observeAll()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val featuredVenues = venues
+        .map { list -> list.filter { it.featured } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    private val favoriteDao = db.favoriteDao()
+
+    // ----- Search related -----
 
     //Search query prototype. Example of StateFlow with db. to be deleted
     // What the user has typed in the search box
     private val _searchQuery = MutableStateFlow("")
     val searchQuery: StateFlow<String> = _searchQuery
-
     fun onSearchQueryChange(text: String) {
         _searchQuery.value = text
     }
-
-    // Venues whose name matches the search text
     val searchResults: StateFlow<List<Venue>> =
+        // Venues whose name matches the search text
         combine(venues, searchQuery) { allVenues, query ->
             if (query.isBlank()) {
                 allVenues
@@ -69,7 +88,9 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    // --- Favourites ---
+
+    // ----- Favourites related -----
+
     // Full venue data for the Favourites tab
     val favorites: StateFlow<List<Venue>> = favoriteDao.observeFavoriteVenues()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -89,16 +110,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
-    @SuppressLint("MissingPermission") // silence warning
-    fun refreshLocation() {
-        fusedLocationClient
-            .getCurrentLocation(Priority.PRIORITY_HIGH_ACCURACY, null)
-            .addOnSuccessListener { result ->
-                location = result
-                val latlng = "latitude: ${location?.latitude}, longitude: ${location?.longitude}"
-                Log.i("MainViewModel", "Phone is location at $latlng.")
-            }
-    }
+    // ----- ViewModel initialization -----
 
     init {
         viewModelScope.launch {
