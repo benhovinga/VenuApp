@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SearchBar
 import androidx.compose.material3.SearchBarDefaults
 import androidx.compose.material3.Text
@@ -23,8 +24,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.traversalIndex
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import ca.nscc.venuapp.MainViewModel
 import ca.nscc.venuapp.ui.components.VenueListItem
 
@@ -37,6 +38,7 @@ fun SearchScreen(
 ) {
     val query by viewModel.searchQuery.collectAsState()
     val results by viewModel.searchResults.collectAsState()
+    val featuredVenues by viewModel.featuredVenues.collectAsStateWithLifecycle()
 
     var expanded by rememberSaveable { mutableStateOf(false) }
 
@@ -81,26 +83,20 @@ fun SearchScreen(
                 .padding(top = 96.dp)
                 .semantics { traversalIndex = 1f }
         ) {
-            if (results.isEmpty()) {
-                Text(
-                    text = if (query.isBlank()) "No Venues Loaded" else "No Venues Match \"$query\"",
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().padding(top = 5.dp)
-                )
-            } else {
-                LazyColumn {
-                    items(results, key = { it.uid }) { venue ->
-                        VenueListItem(
-                            venue = venue,
-                            modifier = Modifier
-                                .clickable {
-                                    onVenueClick(venue.uid)
-                                    expanded = false
-                                    // Clear search box
-                                    viewModel.onSearchQueryChange("")
-                                }
-                        )
-                    }
+            Text(
+                text = "Featured Venues",
+                style = MaterialTheme.typography.titleLarge,
+                modifier = Modifier.fillMaxWidth().padding(10.dp)
+            )
+            LazyColumn {
+                items(featuredVenues, key = { it.uid }) { venue ->
+                    VenueListItem(
+                        venue = venue,
+                        modifier = Modifier
+                            .clickable {
+                                onVenueClick(venue.uid)
+                            }
+                    )
                 }
             }
         }
