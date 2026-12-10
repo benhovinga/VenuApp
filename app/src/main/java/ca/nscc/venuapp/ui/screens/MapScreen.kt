@@ -44,7 +44,8 @@ import androidx.compose.ui.draw.blur
 import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
-import com.mapbox.maps.extension.style.expressions.dsl.generated.color
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
@@ -61,6 +62,9 @@ fun MapScreen(
         mutableStateOf(false)
     }
     var selectedVenueId by remember {
+        mutableStateOf<Int?>(null)
+    }
+    var pendingBottomSheetVenueId by remember {
         mutableStateOf<Int?>(null)
     }
 
@@ -204,16 +208,24 @@ fun MapScreen(
 
             LaunchedEffect(zoomToVenueId) {
                 val venue = venues.firstOrNull {it.uid == zoomToVenueId}
+                val zoomDuration = 2000L
 
                 venue?.let {
+                    pendingBottomSheetVenueId = venue.uid
                     mapViewportState.easeTo(
                         cameraOptions = cameraOptions {
                             center(Point.fromLngLat(venue.location.lng, venue.location.lat))
                             zoom(17.5)
                             pitch(null)
                         },
-                        MapAnimationOptions.mapAnimationOptions { duration(2000) }
+
+                        MapAnimationOptions.mapAnimationOptions { duration(zoomDuration) }
                     )
+
+                    delay(zoomDuration.milliseconds - 10.milliseconds)
+                    selectedVenueId = pendingBottomSheetVenueId
+                    showBottomSheet =true
+
                     onZoomFinished()
                 }
             }
