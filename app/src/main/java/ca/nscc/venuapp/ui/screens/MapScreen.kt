@@ -2,6 +2,7 @@ package ca.nscc.venuapp.ui.screens
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -36,8 +37,14 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextOverflow
+import com.mapbox.maps.extension.style.expressions.dsl.generated.color
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
@@ -146,9 +153,7 @@ fun MapScreen(
                     },
                     sheetState = bottomSheetState
                 ) {
-                    Column(modifier =modifier
-                        .height(200.dp)
-                    ) {
+                    Column{
                         val selectedVenue = venues.firstOrNull {venue ->
                             venue.uid == selectedVenueId
                         }
@@ -173,6 +178,24 @@ fun MapScreen(
                                     maxLines = 3,
                                     overflow = TextOverflow.Ellipsis
                                 )
+                                // "see more details" button
+
+                                Spacer(
+                                    modifier = Modifier
+                                        .height(16.dp)
+                                )
+
+                                ElevatedButton(
+                                    onClick = {
+
+                                    },
+                                    colors = ButtonDefaults.elevatedButtonColors(
+                                        contentColor = MaterialTheme.colorScheme.primary,
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    )
+                                ) {
+                                    Text("see More Details")
+                                }
                             }
                         }
                     }
