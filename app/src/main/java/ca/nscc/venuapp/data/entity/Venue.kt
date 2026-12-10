@@ -20,6 +20,7 @@ data class Venue(
     val website: String = "",
     val image: String? = null,
     val musicType: String = "",
+    val featured: Boolean = false,
 )
 
 @Serializable

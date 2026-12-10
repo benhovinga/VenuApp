@@ -25,6 +25,7 @@
     },
     {
       "name": "The Carleton",
+      "featured": true,
       "description": "Intimate, award-winning listening room hosting singer-songwriters, roots, and eclectic acts; women-owned with full food and cocktails.",
       "location": {
         "address": "1685 Argyle St, Halifax, NS B3J 2B5",
@@ -278,6 +279,7 @@
     },
     {
       "name": "The Loose Cannon",
+      "featured": true,
       "description": "Scottish public house on pedestrian Argyle Street with 75+ Scotches, a big patio and no-cover local bands on Saturdays.",
       "location": {
         "address": "1566 Argyle St, Halifax, NS B3J 2B3",
@@ -324,6 +326,7 @@
     },
     {
       "name": "Gus' Pub",
+      "featured": true,
       "description": "Scruffy, beloved North End dive with a small stage for punk, metal and indie bands, drag nights and all-ages shows.",
       "location": {
         "address": "2605 Agricola St, Halifax, NS B3K 4C7",
@@ -416,6 +419,7 @@
     },
     {
       "name": "The Narrows Public House",
+      "featured": true,
       "description": "Traditional Nova Scotian pub in an 1896 heritage home, with cask ales and live Maritime folk and fiddle sessions.",
       "location": {
         "address": "2720 Gottingen St, Halifax, NS B3K 3C7",
@@ -439,6 +443,7 @@
     },
     {
       "name": "The Auction House",
+      "featured": true,
       "description": "Argyle Street pub in a historic building with 26 local taps, daily charity auctions and live bands on weekends.",
       "location": {
         "address": "1726 Argyle St, Halifax, NS B3J 2B3",
