@@ -114,7 +114,6 @@ fun MapScreen(
                             iconSize = 0.3
                             iconAnchor = IconAnchor.BOTTOM
                             interactionsState.onClicked {
-                                //onVenueClick(venue.uid)
                                 selectedVenueId = venue.uid
                                 showBottomSheet = true //temp. Show bottom bar
                                 true
@@ -187,7 +186,7 @@ fun MapScreen(
 
                                 ElevatedButton(
                                     onClick = {
-
+                                        onVenueClick(venue.uid)
                                     },
                                     colors = ButtonDefaults.elevatedButtonColors(
                                         contentColor = MaterialTheme.colorScheme.primary,
