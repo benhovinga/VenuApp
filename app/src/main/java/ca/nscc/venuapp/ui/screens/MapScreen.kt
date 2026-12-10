@@ -2,6 +2,7 @@ package ca.nscc.venuapp.ui.screens
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
@@ -39,7 +40,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.focus.focusModifier
 import androidx.compose.ui.unit.dp
@@ -166,16 +169,26 @@ fun MapScreen(
                             ){
                                 Text(
                                     text = venue.name,
+                                    style = MaterialTheme.typography.headlineSmall
 
                                 )
-                                Text(
-                                    text = venue.location.address,
-                                    modifier = Modifier.padding(
-                                        end = 16.dp,
-                                        top = 8.dp,
-                                        bottom = 16.dp
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.ic_location),
+                                        contentDescription = "location icon"
                                     )
-                                )
+                                    Text(
+                                            text = venue.location.address,
+                                        modifier = Modifier.padding(
+                                            end = 16.dp,
+                                            top = 16.dp,
+                                            bottom = 16.dp
+                                        )
+                                    )
+                                }
+
                                 Text(
                                     text = venue.description,
                                     maxLines = 3,
