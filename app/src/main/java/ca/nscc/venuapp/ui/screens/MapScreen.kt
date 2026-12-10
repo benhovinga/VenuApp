@@ -37,6 +37,7 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
@@ -152,22 +153,27 @@ fun MapScreen(
                             venue.uid == selectedVenueId
                         }
                         selectedVenue?.let{ venue ->
-                            Text(
-                                text = venue.name,
-                                modifier = Modifier.padding(16.dp)
-                            )
-                            Text(
-                                text = venue.location.address,
-                                modifier = Modifier.padding(
-                                    start = 16.dp,
-                                    end = 16.dp,
-                                    top = 4.dp
+                            Column(modifier = Modifier
+                                .padding(16.dp)
+                            ){
+                                Text(
+                                    text = venue.name,
+
                                 )
-                            )
-                            Text(
-                                text = venue.description,
-                                modifier = Modifier.padding(16.dp)
-                            )
+                                Text(
+                                    text = venue.location.address,
+                                    modifier = Modifier.padding(
+                                        end = 16.dp,
+                                        top = 8.dp,
+                                        bottom = 16.dp
+                                    )
+                                )
+                                Text(
+                                    text = venue.description,
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                 }
