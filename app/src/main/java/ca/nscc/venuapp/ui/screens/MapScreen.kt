@@ -1,6 +1,7 @@
 package ca.nscc.venuapp.ui.screens
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Column
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -30,10 +31,12 @@ import com.mapbox.maps.plugin.animation.MapAnimationOptions
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.getValue
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
@@ -46,8 +49,11 @@ fun MapScreen(
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
-    var showBottomSheet by remember { // used for bottomSheet
+    var showBottomSheet by remember {
         mutableStateOf(false)
+    }
+    var selectedVenueId by remember {
+        mutableStateOf<Int?>(null)
     }
 
     if (viewModel.mapViewportState == null) {
@@ -101,6 +107,7 @@ fun MapScreen(
                             iconAnchor = IconAnchor.BOTTOM
                             interactionsState.onClicked {
                                 //onVenueClick(venue.uid)
+                                selectedVenueId = venue.uid
                                 showBottomSheet = true //temp. Show bottom bar
                                 true
                             }
@@ -138,10 +145,31 @@ fun MapScreen(
                     },
                     sheetState = bottomSheetState
                 ) {
-
-                    Text(
-                        text = "Bottom Sheet Placeholder"
-                    )
+                    Column(modifier =modifier
+                        .height(200.dp)
+                    ) {
+                        val selectedVenue = venues.firstOrNull {venue ->
+                            venue.uid == selectedVenueId
+                        }
+                        selectedVenue?.let{ venue ->
+                            Text(
+                                text = venue.name,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                            Text(
+                                text = venue.location.address,
+                                modifier = Modifier.padding(
+                                    start = 16.dp,
+                                    end = 16.dp,
+                                    top = 4.dp
+                                )
+                            )
+                            Text(
+                                text = venue.description,
+                                modifier = Modifier.padding(16.dp)
+                            )
+                        }
+                    }
                 }
             }
 
