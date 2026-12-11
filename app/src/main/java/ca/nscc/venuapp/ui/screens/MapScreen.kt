@@ -1,6 +1,10 @@
 package ca.nscc.venuapp.ui.screens
 
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.runtime.DisposableEffect
@@ -26,7 +30,25 @@ import com.mapbox.maps.extension.compose.annotation.generated.PointAnnotation
 import com.mapbox.maps.extension.compose.annotation.rememberIconImage
 import com.mapbox.maps.extension.style.layers.properties.generated.IconAnchor
 import com.mapbox.maps.plugin.animation.MapAnimationOptions
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ElevatedButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.text.style.TextOverflow
+import kotlinx.coroutines.delay
+import kotlin.time.Duration.Companion.milliseconds
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Suppress("COMPOSE_APPLIER_CALL_MISMATCH")
 @Composable
 fun MapScreen(
@@ -37,6 +59,15 @@ fun MapScreen(
     modifier: Modifier = Modifier
 ) {
     val venues by viewModel.venues.collectAsState()
+    var showBottomSheet by remember {
+        mutableStateOf(false)
+    }
+    var selectedVenueId by remember {
+        mutableStateOf<Int?>(null)
+    }
+    var pendingBottomSheetVenueId by remember {
+        mutableStateOf<Int?>(null)
+    }
 
     if (viewModel.mapViewportState == null) {
         viewModel.mapViewportState = rememberMapViewportState {
@@ -51,6 +82,7 @@ fun MapScreen(
 
     val mapViewportState = viewModel.mapViewportState
     val isDark = isSystemInDarkTheme()
+    val bottomSheetState = rememberModalBottomSheetState()
 
     DisposableEffect(Unit) {
         onDispose {
@@ -111,7 +143,8 @@ fun MapScreen(
                             iconSize = 0.3
                             iconAnchor = IconAnchor.BOTTOM
                             interactionsState.onClicked {
-                                onVenueClick(venue.uid)
+                                selectedVenueId = venue.uid
+                                showBottomSheet = true //temp. Show bottom bar
                                 true
                             }
                         }
@@ -139,18 +172,95 @@ fun MapScreen(
                 }
             }
 
+            //bottom sheet implementation
+            if (showBottomSheet) {
+
+                ModalBottomSheet(
+                    onDismissRequest = {
+                        showBottomSheet = false
+                    },
+                    sheetState = bottomSheetState
+                ) {
+                    Column{
+                        val selectedVenue = venues.firstOrNull {venue ->
+                            venue.uid == selectedVenueId
+                        }
+                        selectedVenue?.let{ venue ->
+                            Column(modifier = Modifier
+                                .padding(16.dp)
+                            ){
+                                Text(
+                                    text = venue.name,
+                                    style = MaterialTheme.typography.headlineSmall
+
+                                )
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Icon(
+                                        painterResource(R.drawable.ic_location),
+                                        contentDescription = "location icon"
+                                    )
+                                    Text(
+                                            text = venue.location.address,
+                                        modifier = Modifier.padding(
+                                            end = 16.dp,
+                                            top = 16.dp,
+                                            bottom = 16.dp
+                                        )
+                                    )
+                                }
+
+                                Text(
+                                    text = venue.description,
+                                    maxLines = 3,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                                // "see more details" button
+
+                                Spacer(
+                                    modifier = Modifier
+                                        .height(16.dp)
+                                )
+
+                                ElevatedButton(
+                                    onClick = {
+                                        onVenueClick(venue.uid)
+                                    },
+                                    colors = ButtonDefaults.elevatedButtonColors(
+                                        contentColor = MaterialTheme.colorScheme.primary,
+                                        containerColor = MaterialTheme.colorScheme.surface
+                                    )
+                                ) {
+                                    Text("see More Details")
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+
             LaunchedEffect(zoomToVenueId) {
                 val venue = venues.firstOrNull {it.uid == zoomToVenueId}
+                val zoomDuration = 2000L
 
                 venue?.let {
+                    pendingBottomSheetVenueId = venue.uid
                     mapViewportState.easeTo(
                         cameraOptions = cameraOptions {
                             center(Point.fromLngLat(venue.location.lng, venue.location.lat))
                             zoom(17.5)
                             pitch(null)
                         },
-                        MapAnimationOptions.mapAnimationOptions { duration(2000) }
+
+                        MapAnimationOptions.mapAnimationOptions { duration(zoomDuration) }
                     )
+
+                    delay(zoomDuration.milliseconds - 10.milliseconds)
+                    selectedVenueId = pendingBottomSheetVenueId
+                    showBottomSheet =true
+
                     onZoomFinished()
                 }
             }
