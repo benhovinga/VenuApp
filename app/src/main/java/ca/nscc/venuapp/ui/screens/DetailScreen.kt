@@ -36,6 +36,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.sp
+import ca.nscc.venuapp.ui.components.Pill
 import coil3.compose.AsyncImage
 
 @Composable
@@ -79,18 +80,14 @@ fun DetailScreen(
 
             // each music type gets a little card. FlowRow allows them to wrap like TextWrap if there's too many to fit in 1 row.
             FlowRow(modifier = Modifier.fillMaxWidth()) {
-
                 activeVenue.musicType.split(",").forEach { type ->
-                    Card(
+                    Pill(
                         modifier = Modifier
-                            .padding(4.dp),
-                        shape = RoundedCornerShape(8.dp),
-                        colors = CardDefaults.cardColors(MaterialTheme.colorScheme.tertiary),
-                        elevation = CardDefaults.cardElevation(4.dp)
+                            .padding(4.dp)
                     ) {
                         Text(
-                            modifier = Modifier.padding(4.dp),
-                            text = type.trim()
+                            text = type.trim(),
+                            modifier = Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
                         )
                     }
                 }
@@ -98,7 +95,7 @@ fun DetailScreen(
 
             Spacer(modifier = Modifier.size(12.dp))
 
-            Column() {
+            Column {
                 // Description
                 Text(
                     modifier = Modifier.padding(6.dp),
@@ -174,7 +171,7 @@ fun DetailScreen(
 
 
                 // Contact info card, Clicks do nothing right now.
-                Column() {
+                Column {
                     Text(
                         modifier = Modifier.padding(6.dp),
                         text = "Contact",
@@ -197,7 +194,7 @@ fun DetailScreen(
 
                             // First section for Phone number
                             Row(verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable() {}) {
+                                modifier = Modifier.clickable {}) {
                                 Icon(
                                     painterResource(R.drawable.ic_phone),
                                     contentDescription = "phone icon",
@@ -239,7 +236,7 @@ fun DetailScreen(
 
                             // Second section for Website
                             Row(verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable() {}) {
+                                modifier = Modifier.clickable {}) {
                                 Icon(
                                     painterResource(R.drawable.ic_globe),
                                     contentDescription = "website icon",
