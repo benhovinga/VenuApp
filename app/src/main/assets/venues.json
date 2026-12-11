@@ -190,7 +190,7 @@
       "description": "Gritty, much-loved North End standing room (about 750 capacity) for touring and local rock, roots and indie acts.",
       "location": {
         "address": "2037 Gottingen St, Halifax, NS B3K 3B1",
-        "lat": 44.6512631,
+        "lat": 44.6512531,
         "long": -63.5820035
       },
       "hours": {
@@ -213,8 +213,8 @@
       "description": "Nova Scotia's oldest bar (since 1948), now in the basement under the Marquee, with late-night bands, DJs and tribute nights.",
       "location": {
         "address": "2037 Gottingen St, Halifax, NS B3K 3B1",
-        "lat": 44.6512631,
-        "long": -63.5820035
+        "lat": 44.6513029,
+        "long": -63.5820433
       },
       "hours": {
         "monday": "Closed",

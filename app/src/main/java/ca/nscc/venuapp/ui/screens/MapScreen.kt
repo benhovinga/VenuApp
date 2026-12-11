@@ -71,9 +71,29 @@ fun MapScreen(
             scaleBar = { },  // Disables scaleBar
         ) {
 
-            val marker = rememberIconImage(
-                key = "app_icon",
-                painter = painterResource(id = R.drawable.app_icon)
+            val smallIcon = rememberIconImage(
+                key = "marker_small",
+                painter = painterResource(R.drawable.marker_small)
+            )
+            val mediumIcon = rememberIconImage(
+                key = "marker_medium",
+                painter = painterResource(R.drawable.marker_medium)
+            )
+            val largeIcon = rememberIconImage(
+                key = "marker_large",
+                painter = painterResource(R.drawable.marker_large)
+            )
+            val smallFeaturedIcon = rememberIconImage(
+                key = "marker_small_featured",
+                painter = painterResource(R.drawable.marker_small_featured)
+            )
+            val mediumFeaturedIcon = rememberIconImage(
+                key = "marker_medium_featured",
+                painter = painterResource(R.drawable.marker_medium_featured)
+            )
+            val largeFeaturedIcon = rememberIconImage(
+                key = "marker_large_featured",
+                painter = painterResource(R.drawable.marker_large_featured)
             )
 
             venues
@@ -83,7 +103,11 @@ fun MapScreen(
                         PointAnnotation(
                             point = Point.fromLngLat(venue.location.lng, venue.location.lat)
                         ) {
-                            iconImage = marker
+                            iconImage = when (venue.size.lowercase()) {
+                                "small" -> if (venue.featured) smallFeaturedIcon else smallIcon
+                                "large" -> if (venue.featured) largeFeaturedIcon else largeIcon
+                                else    -> if (venue.featured) mediumFeaturedIcon else mediumIcon
+                            }
                             iconSize = 0.3
                             iconAnchor = IconAnchor.BOTTOM
                             interactionsState.onClicked {
