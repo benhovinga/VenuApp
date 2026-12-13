@@ -1,6 +1,6 @@
 # Venu
 
-Discover live music venues around Halifax, Nova Scotia.
+**Discover live music venues around Halifax, Nova Scotia.**
 
 Venu is an Android app that helps users explore and discover music venues in 
 the Halifax area. Whether you're looking for a new place to catch live music 
@@ -16,11 +16,11 @@ music spots easy.
 
 ## Team
 
-- Ben H. (@benhovinga)
-- Ben L. (@Benjamin-C0DE)
-- Brad H. (@dbhill2)
-- John C. (@JCreech082701)
-- Stephen M. (@w0515559)
+- Ben H. ([@benhovinga](https://github.com/benhovinga))
+- Ben L. ([@Benjamin-C0DE](https://github.com/Benjamin-C0DE))
+- Brad H. ([@dbhill2](https://github.com/dbhill2))
+- John C. ([@JCreech082701](https://github.com/JCreech082701))
+- Stephen M. ([@w0515559](https://github.com/w0515559))
 
 ## Screenshots
 
