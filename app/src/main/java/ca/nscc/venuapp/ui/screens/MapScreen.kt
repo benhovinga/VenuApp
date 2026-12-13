@@ -232,7 +232,7 @@ fun MapScreen(
                                         containerColor = MaterialTheme.colorScheme.surface
                                     )
                                 ) {
-                                    Text("see More Details")
+                                    Text("More Details")
                                 }
                             }
                         }
