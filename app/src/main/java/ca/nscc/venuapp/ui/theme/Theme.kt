@@ -12,25 +12,33 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Amp,
+    primary = AmpLight,
     secondary = Spotlight,
     tertiary = Sky,
+
+    primaryContainer = Amp,
+    onPrimaryContainer = Midnight,
 
     background = Midnight,
     surface = Harbour,
 
-    onPrimary = Color.White,
+    onPrimary = Midnight,
     onSecondary = Color.Black,
     onTertiary = Midnight,
 
     onBackground = StageWhite,
-    onSurface = StageWhite
+    onSurface = StageWhite,
+    onSurfaceVariant = Sky,
+    outlineVariant = Sky.copy(alpha = 0.3f)
 )
 
 private val LightColorScheme = lightColorScheme(
     primary = Harbour,
-    secondary = Amp,
+    secondary = AmpDeep,
     tertiary = Spotlight,
+
+    primaryContainer = AmpTint,
+    onPrimaryContainer = Midnight,
 
     background = StageWhite,
     surface = Color.White,
@@ -40,7 +48,10 @@ private val LightColorScheme = lightColorScheme(
     onTertiary = Midnight,
 
     onBackground = Midnight,
-    onSurface = Midnight
+    onSurface = Midnight,
+    onSurfaceVariant = Harbour,
+    outlineVariant = Harbour.copy(alpha = 0.2f)
+)
 
 
     /* Other default colors to override
@@ -52,7 +63,6 @@ private val LightColorScheme = lightColorScheme(
     onBackground = Color(0xFF1C1B1F),
     onSurface = Color(0xFF1C1B1F),
     */
-)
 
 @Composable
 fun VenuAppTheme(
