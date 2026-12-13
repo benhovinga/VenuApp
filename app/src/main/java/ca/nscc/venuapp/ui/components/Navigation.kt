@@ -21,6 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -74,6 +75,11 @@ fun Navigation() {
     // Initialize view model here and pass into screens
     val viewModel: MainViewModel = viewModel()
 
+    // get venues
+    val venues by viewModel.venues.collectAsState()
+    val activeVenue = venues.firstOrNull { it.uid == selectedVenueId }
+    val favoriteIds by viewModel.favoriteIds.collectAsState()
+
     // Begin: Ask permission to get device location.
     // Note: If permission is previously granted, the dialog won't appear and refreshLocation() will get called.
     val launcher = rememberLauncherForActivityResult(
@@ -112,6 +118,28 @@ fun Navigation() {
                         modifier = Modifier.padding(vertical = 20.dp)
                     )
                 },
+
+                //  favourites button on venue details topbar
+                actions = {
+                    val isFavorite = activeVenue?.uid in favoriteIds
+
+                    if (activeVenue != null) {
+                        IconButton(
+                            onClick = { viewModel.toggleFavorite(activeVenue) },
+                            modifier = Modifier.padding(horizontal = 10.dp).size(50.dp)
+
+                        ) {
+                            Icon(
+                                painterResource(if (isFavorite) R.drawable.ic_heartfilled else R.drawable.ic_heartplus),
+                                contentDescription = "Back",
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(30.dp)
+
+                            )
+                        }
+                    }
+                },
+
                 // back button on details page
                 navigationIcon = {
                     if (selectedVenueId != null) {
@@ -126,6 +154,8 @@ fun Navigation() {
                 }
             )
         },
+
+
         bottomBar = {
             NavigationBar(
                 windowInsets = NavigationBarDefaults.windowInsets,
@@ -169,7 +199,6 @@ fun Navigation() {
         }
 
         // show the detail screen when a venue is selected
-        // TODO: I'm going to see if there's a way to add a smoother transitions. it looks a bit harsh as is.
         val venueId = selectedVenueId
         if (venueId != null) {
             DetailScreen(

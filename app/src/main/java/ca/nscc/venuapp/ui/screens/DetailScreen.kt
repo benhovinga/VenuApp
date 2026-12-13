@@ -74,8 +74,11 @@ fun DetailScreen(
             AsyncImage(
                 model = activeVenue.image,
                 contentDescription = "venue image",
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.height(200.dp).padding(horizontal = 4.dp, vertical = 8.dp)
+                contentScale = ContentScale.Crop,
+                alignment = Alignment.Center,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(260.dp)
             )
 
             // each music type gets a little card. FlowRow allows them to wrap like TextWrap if there's too many to fit in 1 row.
