@@ -1,5 +1,7 @@
 package ca.nscc.venuapp.ui.screens
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -35,6 +37,7 @@ import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.sp
 import ca.nscc.venuapp.ui.components.Pill
 import coil3.compose.AsyncImage
@@ -46,6 +49,7 @@ fun DetailScreen(
     onViewOnMap: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val venues by viewModel.venues.collectAsState()
     val activeVenue = venues.firstOrNull { it.uid == venueId }
     val favoriteIds by viewModel.favoriteIds.collectAsState()
@@ -197,7 +201,13 @@ fun DetailScreen(
 
                             // First section for Phone number
                             Row(verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable {}) {
+                                modifier = Modifier.clickable {
+                                    val intent = Intent(
+                                        Intent.ACTION_DIAL,
+                                        Uri.parse("tel:${activeVenue.phoneNumber}")
+                                    )
+                                    context.startActivity(intent)
+                                }) {
                                 Icon(
                                     painterResource(R.drawable.ic_phone),
                                     contentDescription = "phone icon",
@@ -239,7 +249,21 @@ fun DetailScreen(
 
                             // Second section for Website
                             Row(verticalAlignment = Alignment.CenterVertically,
-                                modifier = Modifier.clickable {}) {
+                                modifier = Modifier.clickable {
+                                    val website = activeVenue.website.let {
+                                        if (it.startsWith("http://") || it.startsWith("https://")) {
+                                            it
+                                        } else {
+                                            "https://$it"
+                                        }
+                                    }
+
+                                    val intent = Intent(
+                                        Intent.ACTION_VIEW,
+                                        Uri.parse(website)
+                                    )
+                                    context.startActivity(intent)
+                                }) {
                                 Icon(
                                     painterResource(R.drawable.ic_globe),
                                     contentDescription = "website icon",
